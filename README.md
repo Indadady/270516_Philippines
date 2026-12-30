@@ -20,7 +20,7 @@ https://indadady.github.io/270516_Philippines/
 ## 이미지
 
 - `assets/images/hero.jpg` — 바기오 전경 (Wikimedia)
-- `assets/images/og-thumb.jpg` — JIC Green Valley 캠퍼스 (공식 브로슈어)
+- `assets/images/og-thumb.jpg` — JIC Green Valley 기숙사 항공 전경 (공식 제공 사진)
 - `assets/images/campus-*.jpg` — JIC 2023 Green Valley 브로슈어 추출
 
 자세한 출처: [assets/IMAGE_CREDITS.md](assets/IMAGE_CREDITS.md)

@@ -3,7 +3,7 @@
 | File | Source | License / Note |
 |------|--------|----------------|
 | hero.jpg | [Commons: Baguio City at Sunset 5-2018](https://commons.wikimedia.org/wiki/File:Baguio_City_at_Sunset_5-2018,_Baguio_City,_Philippines.jpg) | CC BY-SA |
-| og-thumb.jpg | JIC Green Valley brochure 2023 (담당자 제공 PDF) | Baguio JIC 공식 자료 |
+| og-thumb.jpg | JIC Green Valley Premium Campus 기숙사 항공 전경 (공식 제공 사진) | Baguio JIC 공식 자료 |
 | hotel.jpg | JIC Green Valley brochure 2023 (campus-main 동일 캠퍼스 전경) | Baguio JIC 공식 자료 |
 | campus-main.jpg | JIC Green Valley brochure 2023 | Baguio JIC 공식 자료 |
 | campus-map.jpg | JIC Green Valley brochure 2023 | Baguio JIC 공식 자료 |
