@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+extract_pdf_images.py
+_patch_guidebook.py
+assets/js/_build_map.py
+assets/js/_engine_raw.js
+*.pdf
+*.json
+*_preview.png
+*.xlsx
+*.xls

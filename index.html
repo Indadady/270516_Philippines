@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLH9GD9SVR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JLH9GD9SVR');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="tm-copyright" content="C-2026-059022">
+    <!-- TM-IP-REG:C-2026-059022 | TourMaker Smart Guidebook | Unauthorized reproduction prohibited -->
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="통리초등학교 바기오 가이드북">
+    <meta property="og:description" content="2027.05.16~05.29 · 인천↔클락 · 13박 14일 일정 안내">
+    <meta property="og:url" content="https://indadady.github.io/270516_Philippines/">
+    <meta property="og:image" content="https://indadady.github.io/270516_Philippines/assets/images/og-thumb.jpg">
+    <meta property="og:image:width" content="2487">
+    <meta property="og:image:height" content="1020">
+    <meta property="og:image:alt" content="바기오 JIC Green Valley Premium Campus 전경">
+
+    <title>2027 통리초등학교 글로벌 영어 캠프: Smart Guidebook</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.20/leaflet-maplibre-gl.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        :root { --tm: #004098; --tm-dark: #002d6b; }
+
+        .hero-bg-main {
+            background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(0, 64, 152, 0.75)), url('assets/images/hero.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .nav-link { transition: all 0.3s; }
+        .nav-link:hover, .nav-link.active { color: #0ea5e9; border-bottom-color: #0ea5e9; }
+
+        .schedule-table th { white-space: nowrap; }
+        .schedule-table td { vertical-align: middle; }
+        .schedule-table tr:hover { background-color: rgba(241, 245, 249, 0.5); }
+
+        html { scroll-behavior: smooth; }
+        .hover-zoom { transition: transform 0.3s ease; }
+        .hover-zoom:hover { transform: scale(1.02); }
+
+        .play-overlay { background: rgba(0, 0, 0, 0.4); transition: all 0.3s; }
+        .group:hover .play-overlay { background: rgba(0, 0, 0, 0.2); }
+        .play-icon { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .group:hover .play-icon { transform: scale(1.2); }
+
+        .notepad {
+            background-color: #fef9c3;
+            background-image: linear-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 100% 2rem;
+            line-height: 2rem;
+            border-left: 4px solid #0ea5e9;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+        }
+        .notepad:focus { outline: none; background-color: #fef08a; }
+
+        .custom-alert {
+            background-image: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
+            border-left: 5px solid #0ea5e9;
+        }
+
+        .roadmap-step { position: relative; }
+        .roadmap-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 0;
+            transform: translateX(50%);
+        }
+        @media (max-width: 768px) {
+            .roadmap-step:not(:last-child)::after {
+                width: 2px;
+                height: 100%;
+                top: 50%;
+                left: 2rem;
+                transform: translate(0, 50%);
+            }
+        }
+
+
+        #map-wrap { position: relative; z-index: 0; }
+        #map { height: 420px; width: 100%; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1); z-index: 10; }
+        @media(min-width:1024px) { #map { height: 540px; } }
+        .leaflet-maplibre-gl { z-index: 0 !important; }
+        .leaflet-control-zoom { display: none !important; }
+        #map-distance {
+            position: absolute; top: 14px; bottom: auto; right: 12px; z-index: 450;
+            min-width: 8rem; max-width: min(54vw, 14rem); text-align: right;
+            background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+            border-radius: 14px; padding: 10px 12px;
+            box-shadow: 0 8px 24px rgba(15,23,42,.14); border: 1px solid rgba(148,163,184,.35);
+            pointer-events: none;
+        }
+        #map-distance-time { white-space: pre-line; }
+        .map-zoom-btns {
+            position: absolute; left: 12px; bottom: 14px; z-index: 450;
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .map-zoom-btns button {
+            width: 40px; height: 40px; border-radius: 12px; border: 1px solid #cbd5e1;
+            background: rgba(255,255,255,.96); color: #0f172a; font-size: 18px; font-weight: 800;
+            box-shadow: 0 4px 14px rgba(15,23,42,.12);
+        }
+        .custom-icon { background: transparent; border: none; }
+        .map-pin-wrap { display: flex; flex-direction: column; align-items: center; }
+        .map-pin-dot {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px; color: #fff;
+            border: 2px solid rgba(255,255,255,0.95);
+            box-shadow: 0 8px 16px rgba(15,23,42,0.18);
+        }
+        .map-pin-label {
+            margin-top: 3px; background: rgba(255,255,255,0.96); color: #0f172a;
+            font-size: 10px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.2;
+            padding: 2px 6px; border-radius: 6px; white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(15,23,42,0.12);
+        }
+        .map-bus {
+            font-size: 22px; line-height: 1;
+            filter: drop-shadow(0 4px 8px rgba(15,23,42,0.35));
+            transform-origin: center center; display: inline-block;
+        }
+        .schedule-thumb { width: 100%; height: 140px; object-fit: cover; border-radius: 0.75rem; margin-top: 0.6rem; }
+        .highlight-card { border-top: 4px solid var(--tm); }
+        body.tm-secure-select { -webkit-user-select: none; user-select: none; }
+        body.tm-secure-select input, body.tm-secure-select textarea, body.tm-secure-select [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+        @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+        .shake { animation: shake 0.35s ease-in-out; }
+
+        /* A4 일정표 인쇄 — 2페이지 분할 (투어메이커 표준 11/75/14) */
+        @media screen { #print-area { display: none !important; } }
+        @media print {
+            @page { size: A4 portrait; margin: 12mm 14mm; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            html, body { background: #fff !important; color: #000 !important; height: auto !important; overflow: visible !important; }
+            header, footer, main, .no-print, #tm-inquiry-modal, #guidebook-lock-modal, #event-day-bar { display: none !important; }
+            #print-area { display: block !important; width: 100%; box-sizing: border-box; }
+            .print-page { page-break-after: always; break-after: page; }
+            .print-pack {
+                page-break-before: always;
+                break-before: page;
+            }
+            .print-pack-head {
+                display: flex; justify-content: space-between; align-items: flex-end;
+                border-bottom: 2px solid var(--tm); padding-bottom: 8px; margin-bottom: 12px;
+            }
+            .print-pack-head img { height: 28px; }
+            .print-pack-head .doc-info { text-align: right; font-size: 10px; color: #475569; line-height: 1.45; }
+            .print-pack-title { text-align: center; margin: 0 0 12px; color: #0f172a; }
+            .print-pack-title strong { display: block; font-size: 18px; letter-spacing: -0.02em; }
+            .print-pack-title span { display: block; margin-top: 4px; font-size: 11px; color: #475569; font-weight: 500; }
+            .print-pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+            .print-pack-card {
+                border: 1px solid #1e293b; border-radius: 6px; padding: 8px 10px 6px;
+                page-break-inside: avoid;
+            }
+            .print-pack-card h3 {
+                margin: 0 0 6px; font-size: 12px; color: var(--tm);
+                border-bottom: 1px solid #cbd5e1; padding-bottom: 4px;
+            }
+            .print-pack-card ul { list-style: none; margin: 0; padding: 0; }
+            .print-pack-card li {
+                position: relative; padding-left: 12px; margin-bottom: 3px;
+                font-size: 11px; line-height: 1.45; color: #1e293b; word-break: keep-all;
+            }
+            .print-pack-card li::before {
+                content: '■'; font-size: 7px; position: absolute; left: 0; top: 4px; color: var(--tm);
+            }
+            .print-qr {
+                display: flex; align-items: center; gap: 16px;
+                border: 2px solid var(--tm); border-radius: 8px; padding: 10px 14px;
+                page-break-inside: avoid;
+            }
+            .print-qr img { width: 32mm; height: 32mm; object-fit: contain; background: #fff; }
+            .print-qr h3 { margin: 0 0 4px; font-size: 15px; color: var(--tm); }
+            .print-qr p { margin: 0; font-size: 12px; line-height: 1.5; color: #1e293b; }
+            .print-qr .qr-url { margin-top: 6px; font-size: 11px; color: var(--tm); font-weight: 700; word-break: break-all; }
+            .print-pack-footer {
+                display: flex; justify-content: space-between; align-items: center;
+                margin-top: 14px; padding-top: 8px; border-top: 1px solid #cbd5e1;
+                font-size: 10px; color: #64748b;
+            }
+            .print-pack-footer .manager { font-weight: 700; color: #0f172a; }
+            .print-header-top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--tm); padding-bottom: 8px; margin-bottom: 12px; }
+            .print-header-top img { height: 28px; }
+            .print-header-top.print-header-compact { margin-bottom: 10px; padding-bottom: 6px; }
+            .print-header-top.print-header-compact img { height: 22px; }
+            .print-doc-no { font-size: 9px; color: #555; font-weight: bold; }
+            .print-title { text-align: center; font-size: 20px; font-weight: 900; color: var(--tm); margin-bottom: 4px; line-height: 1.35; }
+            .print-title-compact { font-size: 15px; text-align: left; margin-bottom: 0; }
+            .print-subtitle { text-align: center; font-size: 10px; color: #475569; margin: 0 0 10px 0; line-height: 1.45; }
+            .print-overview { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; background: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-radius: 4px; padding: 10px 14px; margin-bottom: 12px; font-size: 10.5px; line-height: 1.45; }
+            .print-overview .label { font-weight: 800; color: var(--tm); margin-right: 4px; }
+            .tm-table { width: 100%; border-collapse: collapse; font-size: 10.5px; table-layout: fixed; border: 1.5px solid #1e293b !important; }
+            .tm-table th { border: 1px solid #1e293b !important; background: #f1f5f9 !important; font-weight: bold; text-align: center; padding: 7px 5px !important; font-size: 11px; color: var(--tm); }
+            .tm-table td { border: 1px solid #1e293b !important; padding: 9px 10px !important; vertical-align: top; word-break: keep-all; line-height: 1.5; font-size: 10.5px; }
+            .tm-table tbody tr { page-break-inside: avoid; break-inside: avoid; }
+            .tm-col-date { width: 11%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; line-height: 1.45; font-size: 10px; }
+            .tm-col-desc { width: 75%; }
+            .tm-col-meal { width: 14%; text-align: center; vertical-align: middle; }
+            .tm-day-divider td { border-top: 1.5px solid #1e293b !important; }
+            .tm-day-label { display: block; font-size: 9px; color: #64748b; font-weight: 600; margin-top: 2px; }
+            .tm-day-route { display: block; font-size: 8.5px; color: #334155; font-weight: 700; margin-top: 2px; line-height: 1.3; word-break: keep-all; }
+            .tm-desc-list { list-style: none; margin: 3px 0 !important; padding-left: 0; }
+            .tm-desc-list li { position: relative; padding-left: 11px; margin-bottom: 4px !important; }
+            .tm-desc-list li::before { content: '■'; font-size: 7px; position: absolute; left: 0; top: 4px; color: var(--tm); }
+            .tm-highlight { font-weight: 700; color: var(--tm); }
+            .tm-meal-wrapper { display: flex; flex-direction: column; gap: 4px; text-align: left; padding-left: 2px; }
+            .tm-meal-simple { display: flex; align-items: flex-start; font-size: 9.5px !important; line-height: 1.4; }
+            .tm-meal-simple strong { color: var(--tm); margin-right: 4px; width: 14px; flex-shrink: 0; }
+            .tm-meal-lodge { margin-top: 6px; font-size: 9.5px !important; }
+            .print-contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; padding: 10px 12px; background: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-radius: 4px; font-size: 10px; margin-top: 12px; }
+            .print-contacts .pc-role { font-weight: 700; color: var(--tm); margin-right: 4px; }
+            .print-credit { margin-top: 10px; padding-top: 8px; border-top: 1px solid #cbd5e1; text-align: center; font-size: 9px; color: #64748b; line-height: 1.45; }
+            .print-page-note { font-size: 9px; color: #64748b; line-height: 1.45; margin-top: 8px; }
+            .print-page-num { font-size: 9px; color: #94a3b8; text-align: right; margin-top: 8px; }
+        }
+    </style>
+</head>
+<body class="antialiased bg-slate-50 tm-secure-select">
+
+    <div id="guidebook-lock-modal" class="fixed inset-0 z-[999] hidden items-center justify-center bg-slate-900/90 backdrop-blur-md px-4 no-print" role="dialog" aria-modal="true" aria-labelledby="guidebook-lock-title">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 md:p-8 shadow-2xl text-center border border-slate-100">
+            <div class="w-16 h-16 bg-blue-50 text-[#004098] rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 shadow-sm">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 id="guidebook-lock-title" class="text-xl font-bold text-slate-800 mb-1">보안 접속 인증</h3>
+            <p class="text-xs text-slate-500 mb-6 leading-relaxed">
+                본 가이드북은 지적재산·무단복제 방지를 위해<br>
+                출발 2주 전~행사 종료일만 자동 개방됩니다.<br>
+                그 전·이후에는 비밀번호 인증이 필요합니다.<br>
+                <span class="text-xs font-bold text-[#004098] mt-1 block">💡 힌트: 출발일 MM월DD일 → MMDD (예: 01월01일 → 0101)</span>
+            </p>
+            <div class="space-y-3">
+                <input type="password" id="lock-password-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="비밀번호 4자리 입력" class="w-full text-center tracking-widest text-lg font-bold border-2 border-slate-200 focus:border-[#004098] rounded-2xl px-4 py-3 outline-none transition" aria-label="비밀번호 4자리">
+                <button type="button" onclick="verifyGuidebookPassword()" class="w-full bg-[#004098] hover:bg-[#002d6b] text-white font-bold py-3.5 rounded-2xl shadow-md transition text-sm">
+                    가이드북 입장하기
+                </button>
+            </div>
+            <p id="lock-error-msg" class="text-xs text-rose-600 font-bold mt-3 hidden">비밀번호가 일치하지 않습니다.</p>
+            <div class="mt-6 pt-4 border-t border-slate-100 text-[10px] text-slate-400">
+                [System Powered by TOURMAKER] 지적재산권 보호 구역
+            </div>
+        </div>
+    </div>
+
+    <!-- A4 전체 일정표 인쇄 (14일 · 3페이지: 일정 1~2 + 준비물·QR) -->
+    <div id="print-area">
+
+        <!-- 1페이지: 1~7일차 -->
+        <div class="print-page">
+            <div class="print-header-top">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker">
+                <div class="print-doc-no">문서번호: TM-270516-JIC14</div>
+            </div>
+            <div class="print-title">2027 통리초등학교 글로벌 영어 캠프<br>13박 14일 전체 일정표</div>
+            <p class="print-subtitle">※ 본 일정표는 안내 초안이며, JIC·현지 사정 및 항공 스케줄에 따라 유연하게 진행됩니다.</p>
+            <div class="print-overview">
+                <div><span class="label">기간</span> 2027.05.16(일) ~ 05.29(토)</div>
+                <div><span class="label">항공</span> 인천↔클락 직항 · 편명·시각 미정 (안내 초안)</div>
+                <div><span class="label">캠퍼스</span> JIC Green Valley Premium Campus, Baguio</div>
+                <div><span class="label">과정</span> 통리초 맞춤 캠프 커리큘럼 (TEP 미사용)</div>
+            </div>
+            <table class="tm-table">
+                <thead>
+                    <tr>
+                        <th class="tm-col-date">일차</th>
+                        <th class="tm-col-desc">일자별 프로그램 개요</th>
+                        <th class="tm-col-meal">식사 / 숙박</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">1일차<span class="tm-day-label">05/16(일)</span><span class="tm-day-route">인천→</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li>인천국제공항 심야 출발 · 인천↔클락 직항 (편명·시각 미정)</li><li>장거리 이동 · 기내 휴식</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> —</div><div class="tm-meal-simple"><strong>중</strong> —</div><div class="tm-meal-simple"><strong>석</strong> 기내</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> 기내</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">2일차<span class="tm-day-label">05/17(월)</span><span class="tm-day-route">클락→바기오</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li>클락공항 새벽 도착 · 입국 수속</li><li>전용 벤 바기오 이동 → 캠퍼스 새벽 도착</li><li class="tm-highlight">월요일 종일 휴식 (밤비행기·새벽 이동 후 피로 회복)</li><li><em>정규 수업은 05/19(수)부터 시작 예정</em></li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> —</div><div class="tm-meal-simple"><strong>중</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>석</strong> 캠퍼스</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC 기숙사</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">3일차<span class="tm-day-label">05/18(화)</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li>오전 휴식 (장거리 이동·피로 회복)</li><li>점심 식사 후 신입생 일정</li><li>레벨테스트 · OT · 캠퍼스투어 · 서류작성</li><li><em>정규 수업은 05/19(수)부터 시작 예정</em></li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>중</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>석</strong> 캠퍼스</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">4일차<span class="tm-day-label">05/19(수)</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li class="tm-highlight">캠프 커리큘럼 정규 수업 개시</li><li>1:1 4타임 (Speaking·Reading·Writing·Listening)</li><li>Group 2 · Option 2 · Evening 1 (단어)</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>중</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>석</strong> 캠퍼스</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">5일차<span class="tm-day-label">05/20(목)</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li>캠프 커리큘럼 정규 수업</li><li class="tm-highlight">현지학교 방문 ① (예정 · 방문 학교는 JIC 배정)</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>중</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>석</strong> 캠퍼스</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">6일차<span class="tm-day-label">05/21(금)</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li>캠프 커리큘럼 정규 수업 (평일 일과)</li><li>1주차 학습·생활 적응 점검</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>중</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>석</strong> 캠퍼스</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">7일차<span class="tm-day-label">05/22(토)</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li class="tm-highlight">교외 액티비티 1회 — 산후안 서핑 또는 온천 (미정)</li><li>래쉬가드·선크림 지참</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 브런치</div><div class="tm-meal-simple"><strong>중</strong> 현지</div><div class="tm-meal-simple"><strong>석</strong> 도시락</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC</div></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="print-page-num">1 / 3</p>
+        </div>
+
+        <!-- 2페이지: 9~14일차 + 연락망 -->
+        <div class="print-page">
+            <div class="print-header-top print-header-compact">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker">
+                <div class="print-doc-no">TM-270516-JIC14 · 8~14일차</div>
+            </div>
+            <table class="tm-table">
+                <thead>
+                    <tr>
+                        <th class="tm-col-date">일차</th>
+                        <th class="tm-col-desc">일자별 프로그램 개요</th>
+                        <th class="tm-col-meal">식사 / 숙박</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">8일차<span class="tm-day-label">05/23(일)</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li class="tm-highlight">바기오 시티투어 (2주차 일요일)</li><li>바기오 Summer Capital 문화·명소 체험</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 브런치</div><div class="tm-meal-simple"><strong>중</strong> 현지</div><div class="tm-meal-simple"><strong>석</strong> 도시락</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">9일차<span class="tm-day-label">05/24(월)</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li>캠프 커리큘럼 정규 수업 (2주차)</li><li>2주차 학습 목표·프로젝트 안내</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>중</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>석</strong> 캠퍼스</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">10일차<span class="tm-day-label">05/25(화)</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li>캠프 커리큘럼 정규 수업</li><li class="tm-highlight">현지학교 방문 ② (예정 · 방문 학교는 JIC 배정)</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>중</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>석</strong> 캠퍼스</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">11일차<span class="tm-day-label">05/26(수)</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li>캠프 커리큘럼 정규 수업</li><li>졸업식·귀국 준비 안내</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>중</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>석</strong> 캠퍼스</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">12일차<span class="tm-day-label">05/27(목)</span><span class="tm-day-route">마지막<br>평일수업</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li>캠프 커리큘럼 정규 수업 (마지막 평일)</li><li>2주차 학습 마무리 · 귀국 준비</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>중</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>석</strong> 캠퍼스</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">13일차<span class="tm-day-label">05/28(금)</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li>오전 짐 정리 · 오후 JIC 졸업식</li><li>졸업 후 저녁 전용 벤으로 클락 이동</li><li>졸업 후 성적·사진·영상 — 구글 드라이브 일괄 전달 (학교)</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>중</strong> 캠퍼스</div><div class="tm-meal-simple"><strong>석</strong> 캠퍼스</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> JIC</div></td>
+                    </tr>
+                    <tr class="tm-day-divider">
+                        <td class="tm-col-date">14일차<span class="tm-day-label">05/29(토)</span><span class="tm-day-route">귀국</span></td>
+                        <td class="tm-col-desc"><ul class="tm-desc-list"><li>클락공항 새벽 출발 · 인천↔클락 직항 (편명·시각 미정)</li><li>인천국제공항 아침 도착 · 귀가</li></ul></td>
+                        <td class="tm-col-meal"><div class="tm-meal-wrapper"><div class="tm-meal-simple"><strong>조</strong> 기내</div><div class="tm-meal-simple"><strong>중</strong> —</div><div class="tm-meal-simple"><strong>석</strong> —</div></div><div class="tm-meal-simple tm-meal-lodge"><strong>宿</strong> 기내→귀가</div></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="print-contacts">
+                <span><span class="pc-role">총괄</span> 이재명 대표 010-9443-7881</span>
+                <span><span class="pc-role">실무</span> 조혁 이사 010-4249-4026</span>
+                <span><span class="pc-role">현지</span> JIC Green Valley · 가이드 미정</span>
+            </div>
+            <p class="print-page-note">주말 식사: 09:00~12:00 브런치(2회) · 주말 저녁 도시락 · 평일 3식 캠퍼스 제공 · 주말 교외 액티비티(서핑·시티투어 등) · 현지학교 방문 2회(예정)</p>
+            <p class="print-page-note">좌석·체크인: 항공권 발권(E-티켓 발행) 완료 후 항공사 앱에서 온라인 체크인 가능 여부를 확인합니다. 초등 단체는 인솔교사와 함께 공항 카운터에서 수속하며, 일행 여권을 함께 제시하면 인접 좌석을 요청할 수 있습니다. 보조배터리·전자담배는 위탁 금지·기내 휴대입니다. 항공사 정책·당일 공항 사정에 따라 변동될 수 있습니다. 숙소·캠퍼스도 현지 사정에 따라 변동될 수 있습니다.</p>
+            <div class="print-credit">[System Powered by TOURMAKER] indadady.github.io/270516_Philippines · 본 일정표는 안내 초안입니다.</div>
+            <p class="print-page-num">2 / 3</p>
+        </div>
+
+        <!-- 3페이지: 출발전 준비물 + 스마트가이드북 QR -->
+        <div class="print-pack">
+            <div class="print-pack-head">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker">
+                <div class="doc-info">통리초 필리핀 바기오 어학연수<br>인쇄 일정표 3페이지</div>
+            </div>
+            <h2 class="print-pack-title">
+                <strong>해외여행 준비물</strong>
+                <span>출국 전에 체크해 주세요. 같은 목록은 스마트 가이드북에서도 확인할 수 있습니다.</span>
+            </h2>
+            <div class="print-pack-grid">
+                <div class="print-pack-card">
+                    <h3>서류 · 출국</h3>
+                    <ul>
+                        <li>여권 (유효기간 6개월 이상)</li>
+                        <li>E-티켓 (왕복 항공권)</li>
+                        <li>필리핀 eTravel QR (출발 72시간 이내)</li>
+                        <li>여행자 보험 영문 증서</li>
+                        <li>개인 용돈 (달러/페소) · 카드</li>
+                    </ul>
+                </div>
+                <div class="print-pack-card">
+                    <h3>의류 · 건강</h3>
+                    <ul>
+                        <li>여름 옷 (반팔, 반바지) 넉넉히</li>
+                        <li>얇은 긴팔 · 가디건 · 바람막이 (바기오 필수)</li>
+                        <li>래쉬가드 (교외 물놀이 액티비티용)</li>
+                        <li>편안한 운동화 및 실내용 슬리퍼</li>
+                        <li>선크림 · 선글라스 · 모자 · 접이식 우산</li>
+                        <li>개인 세면도구 · 상비약</li>
+                    </ul>
+                </div>
+                <div class="print-pack-card">
+                    <h3>전자기기 · 캠프</h3>
+                    <ul>
+                        <li>전자사전 · 손목시계/알람시계 (주중 휴대폰 학원 보관)</li>
+                        <li>충전기 · 보조배터리 (기내 휴대 · 위탁 금지)</li>
+                        <li>11자형 콘센트/연장선 (필리핀 220V)</li>
+                    </ul>
+                </div>
+                <div class="print-pack-card">
+                    <h3>이번 일정</h3>
+                    <ul>
+                        <li>전자사전 · 손목시계/알람시계</li>
+                        <li>수학 문제집 1권 · 필기구 · 연습장</li>
+                        <li>학교·보호자 비상연락처 메모</li>
+                        <li>기숙사 생활용품 (필요 시)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="print-qr">
+                <img src="assets/images/guidebook-qr.png" alt="스마트 가이드북 QR코드">
+                <div>
+                    <h3>스마트 가이드북</h3>
+                    <p>스마트폰으로 스캔하면 스마트 가이드북을 열 수 있습니다.</p>
+                    <p class="qr-url">https://indadady.github.io/270516_Philippines/</p>
+                </div>
+            </div>
+            <div class="print-pack-footer">
+                <span>[System Powered by TOURMAKER]</span>
+                <span class="manager">총괄 이재명 010-9443-7881 · 실무 조혁 010-4249-4026</span>
+            </div>
+            <p class="print-page-num">3 / 3</p>
+        </div>
+    </div>
+
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <a href="https://tourmaker.kr" target="_blank">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker Logo" class="h-8 w-auto">
+                    </a>
+                    <div id="d-day-badge" class="bg-sky-600 text-white text-xs font-bold px-2 py-1 rounded-full shadow-md animate-pulse">Calculating...</div>
+                </div>
+                <div class="md:hidden">
+                    <a href="#safety" class="text-red-600 font-bold text-sm"><i class="fa-solid fa-shield-halved"></i> 안전망</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-3 text-sm font-medium">
+                        <a href="#highlights" class="nav-link px-2 py-2 border-b-2 border-transparent text-blue-700 font-bold">JIC</a>
+                        <a href="#map-section" class="nav-link px-2 py-2 border-b-2 border-transparent">동선</a>
+                        <a href="#overview" class="nav-link px-2 py-2 border-b-2 border-transparent">일정</a>
+                        <a href="#entry" class="nav-link px-2 py-2 border-b-2 border-transparent text-amber-700 font-bold">입국·픽업</a>
+                        <a href="#seat-checkin" class="nav-link px-2 py-2 border-b-2 border-transparent text-sky-700 font-bold">좌석·체크인</a>
+                        <a href="#academy" class="nav-link px-2 py-2 border-b-2 border-transparent">어학원</a>
+                        <a href="#camp-life" class="nav-link px-2 py-2 border-b-2 border-transparent">캠프생활</a>
+                        <a href="#curriculum" class="nav-link px-2 py-2 border-b-2 border-transparent">시간표</a>
+                        <a href="#safety" class="nav-link px-2 py-2 border-b-2 border-transparent text-red-600 font-bold">안전망</a>
+                        <a href="#mynote" class="nav-link px-2 py-2 border-b-2 border-transparent text-yellow-600 font-bold">노트</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="md:hidden overflow-x-auto whitespace-nowrap bg-slate-50 border-b border-slate-200">
+            <div class="flex px-4 py-2 space-x-4 text-xs font-medium text-slate-600">
+                <a href="#highlights" class="block text-blue-700 font-bold">JIC</a>
+                <a href="#map-section" class="block">동선</a>
+                <a href="#overview" class="block">일정</a>
+                <a href="#entry" class="block text-amber-700 font-bold">입국·픽업</a>
+                <a href="#seat-checkin" class="block text-sky-700 font-bold">좌석·체크인</a>
+                <a href="#academy" class="block">어학원</a>
+                <a href="#camp-life" class="block">캠프생활</a>
+                <a href="#curriculum" class="block">시간표</a>
+                <a href="#safety" class="block text-red-600 font-bold">★안전망</a>
+                <a href="#mynote" class="block text-yellow-600 font-bold">MY노트</a>
+            </div>
+        </div>
+        <div id="event-day-bar" class="hidden no-print bg-[#004098] text-white">
+            <div class="container mx-auto px-4 py-2 flex items-center justify-center gap-2">
+                <button type="button" onclick="goToTodaySchedule()" class="inline-flex items-center gap-2 bg-white text-[#004098] font-extrabold text-sm px-4 py-2 rounded-full shadow-sm">오늘의 일정</button>
+                <button type="button" onclick="goToTodayRoute()" class="inline-flex items-center gap-2 bg-white/15 border border-white/40 text-white font-extrabold text-sm px-4 py-2 rounded-full">당일 동선</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section id="home" class="hero-bg-main text-white text-center flex items-center justify-center min-h-[80vh] relative">
+            <div class="container mx-auto px-4 z-10 flex flex-col items-center">
+                <div class="bg-white p-3 rounded-xl shadow-xl mb-6 transform hover:scale-105 transition-transform duration-300 border border-slate-100">
+                    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEh08bHS4da9YBugh4FX9Li0Of7ihbcIKFVY6MfTJvvBMpy8jKmLFFvoTgnldS2rlPNNdbxMag7QxAgkm6IPXzQqca8P2dwI73U-WUCVZ5HkiLpDcDtdz3GPLocOp2iXnM-O9edeL8Tt3b8GXGzUEuamRu_V5zcD8Op2rF1LqL8CaCV47QLLiYXcIeL-ac4" alt="통리초등학교 로고" class="h-16 w-auto object-contain">
+                </div>
+                <div class="inline-block bg-blue-600/90 text-white px-4 py-1 rounded-full text-sm font-bold mb-4">
+                    ✨ 2027 통리초등학교 맞춤형 영어캠프 안내 초안
+                </div>
+                <h1 class="text-4xl md:text-6xl font-black mb-4 leading-tight drop-shadow-lg">
+                    Active Learning in Baguio<br>
+                    <span class="text-yellow-300">바기오 JIC Green Valley Premium Campus</span>
+                </h1>
+                <p class="text-lg md:text-xl text-blue-100 max-w-2xl mb-8 font-medium">
+                    프리미엄 캠퍼스 · 캠프 커리큘럼 · 현지학교 방문 · 주말 교외 액티비티
+                </p>
+                <div class="mt-4 flex flex-col sm:flex-row justify-center gap-4 text-lg font-bold">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-lg">🗓️ 5월 16일 (일) ~ 5월 29일 (토)</div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-lg text-base flex flex-col justify-center">✈️ 인천 ↔ 클락 직항 · 편명 미정</div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-lg">🏫 JIC Green Valley Premium</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JIC Highlights -->
+        <section id="highlights" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <span class="text-blue-700 font-bold tracking-wider uppercase">Selected Academy</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">바기오 JIC — 통리초 맞춤형 학습 환경</h2>
+                    <p class="text-slate-500 mt-4 max-w-3xl mx-auto">필리핀 교육도시 바기오의 쾌적한 고산 기후 속, JIC Green Valley Premium Campus에서 능동형 영어 학습과 안전한 캠퍼스 생활을 경험합니다.</p>
+                </div>
+
+                <div class="max-w-6xl mx-auto mb-12 rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+                    <img src="assets/images/campus-main.jpg" alt="JIC Green Valley Premium Campus 전경" class="w-full h-64 md:h-96 object-cover">
+                </div>
+
+                <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+                    <div class="highlight-card bg-slate-50 p-8 rounded-2xl shadow-lg">
+                        <div class="text-3xl mb-4">🏫</div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">최상급 캠퍼스 인프라</h3>
+                        <ul class="text-sm text-slate-600 space-y-2">
+                            <li>• 약 10,000㎡ 그린밸리 부지</li>
+                            <li>• 2023년 전면 리모델링 프리미엄 기숙사</li>
+                            <li>• 교내 K-Store, 카페, 헬스장, 골프 연습장</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-card bg-slate-50 p-8 rounded-2xl shadow-lg">
+                        <div class="text-3xl mb-4">📚</div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">캠프 커리큘럼</h3>
+                        <ul class="text-sm text-slate-600 space-y-2">
+                            <li>• 1:1 수업 4타임 (영역별 진행)</li>
+                            <li>• 그룹 2타임 · 옵션 2타임</li>
+                            <li>• 저녁 1타임 (단어)</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-card bg-slate-50 p-8 rounded-2xl shadow-lg">
+                        <div class="text-3xl mb-4">🎯</div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">주말 교외 프로그램</h3>
+                        <ul class="text-sm text-slate-600 space-y-2">
+                            <li>• 평일: 주니어 캠프 정규 수업 중심</li>
+                            <li>• 1주차 토: 산후안 서핑 또는 온천 (미정)</li>
+                            <li>• 2주차 일: 바기오 시티투어</li>
+                            <li>• 평일: 현지학교 방문 2회 (예정)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap -->
+        <section id="overview" class="py-20 bg-slate-50 border-t">
+        <span id="schedule" class="hidden"></span>
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <span class="text-indigo-600 font-bold tracking-wider uppercase">13 Nights 14 Days Roadmap</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">13박 14일 전체 로드맵 (안내 초안)</h2>
+                    <p class="text-slate-500 mt-2">5월 16일(일) 출국 ~ 5월 29일(토) 귀국 · 월요일 휴식 → 화요일 OT → 수요일 정규 수업 개시 예정</p>
+                </div>
+                <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="roadmap-step flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-white border-4 border-indigo-500 rounded-full flex items-center justify-center text-2xl shadow-lg z-10 mb-4">🛫</div>
+                        <h3 class="font-bold text-lg text-slate-800">1~2일차 (05/16~17)</h3>
+                        <p class="text-sm text-indigo-600 font-bold mb-2">출국 & 도착</p>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 text-sm w-full">
+                            <ul class="text-left space-y-1 text-slate-600">
+                                <li>• 05/16(일) 인천 심야 출발 (편명·시각 미정)</li>
+                                <li>• 05/17(월) 클락 새벽 도착</li>
+                                <li>• 전용 벤 이동 → 캠퍼스 새벽 도착</li>
+                                <li>• <strong>월요일 종일 휴식</strong> (밤비행기·새벽 이동 후)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="roadmap-step flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-white border-4 border-indigo-500 rounded-full flex items-center justify-center text-2xl shadow-lg z-10 mb-4">📝</div>
+                        <h3 class="font-bold text-lg text-slate-800">3일차 (05/18, 화)</h3>
+                        <p class="text-sm text-indigo-600 font-bold mb-2">휴식 & 오리엔테이션</p>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 text-sm w-full">
+                            <ul class="text-left space-y-1 text-slate-600">
+                                <li>• 오전 휴식 (장거리 이동·피로 회복)</li>
+                                <li>• 점심 후 <strong>12:30~13:00</strong> 신입생 일정</li>
+                                <li>• 레벨테스트 · OT · 캠퍼스투어 · 서류작성</li>
+                                <li>• <strong>정규 수업은 수요일(05/19)부터 예정</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="roadmap-step flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-white border-4 border-indigo-500 rounded-full flex items-center justify-center text-2xl shadow-lg z-10 mb-4">🏫</div>
+                        <h3 class="font-bold text-lg text-slate-800">4~12일차 (05/19~27)</h3>
+                        <p class="text-sm text-indigo-600 font-bold mb-2">캠프 수업 & 체험</p>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 text-sm w-full">
+                            <ul class="text-left space-y-1 text-slate-600">
+                                <li>• <strong>05/19(수)부터</strong> 캠프 커리큘럼 정규 수업</li>
+                                <li>• 평일: 현지학교 방문 2회 (05/20·05/25, 예정)</li>
+                                <li>• 1주차 토(05/22): 교외 액티비티 (서핑/온천, 미정)</li>
+                                <li>• 2주차 일(05/23): 바기오 시티투어</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="roadmap-step flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-white border-4 border-indigo-500 rounded-full flex items-center justify-center text-2xl shadow-lg z-10 mb-4">🎓</div>
+                        <h3 class="font-bold text-lg text-slate-800">13~14일차 (05/28~29)</h3>
+                        <p class="text-sm text-indigo-600 font-bold mb-2">졸업식 & 귀국</p>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 text-sm w-full">
+                            <ul class="text-left space-y-1 text-slate-600">
+                                <li>• 05/28(금) 오전 짐 정리 · <strong>오후 졸업식</strong></li>
+                                <li>• 졸업식 후 저녁 벤으로 클락 이동</li>
+                                <li>• 05/29(토) 클락 새벽 출발 (편명·시각 미정)</li>
+                                <li>• 인천 아침 도착 · 귀가</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 14일 세로 일정 개요 (인쇄 미리보기) -->
+                <div class="max-w-4xl mx-auto mt-16">
+                    <div class="mb-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="text-xl font-bold text-slate-800">14일 일자별 전체 일정 (개요)</h3>
+                            <button type="button" onclick="handlePrint()" class="no-print inline-flex items-center gap-1.5 bg-[#004098] hover:bg-[#002d6b] text-white px-3 py-1.5 rounded-lg font-bold text-xs md:text-sm shadow-md">
+                                <i class="fa-solid fa-print"></i> 일정표 인쇄하기
+                            </button>
+                        </div>
+                        <p class="md:hidden text-xs text-slate-500 leading-relaxed mt-2">모바일(카카오톡 등)에서는<br>인쇄가 어려울 수 있어요.<br>다른 브라우저나 PC에서 열어 주세요.</p>
+                        <p class="text-sm text-slate-500 mt-1">주말 액티비티·현지학교 방문은 현지 사정에 따라 조정될 수 있습니다 · 본 일정은 안내 초안입니다</p>
+                    </div>
+                    <div class="space-y-2 border-l-4 border-[#004098] pl-0">
+                        <div class="bg-white border-slate-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day1" class="text-[#004098] scroll-mt-28">1일차</strong><span class="text-sm text-slate-500">05/16(일)</span></div><p class="text-sm text-slate-700">인천 심야 출발 (편명·시각 미정) · 기내 휴식</p><img src="assets/images/day1-incheon.jpg" alt="인천국제공항" class="schedule-thumb"></div>
+                        <div class="bg-sky-50 border-sky-100 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day2" class="text-[#004098] scroll-mt-28">2일차</strong><span class="text-sm text-slate-500">05/17(월)</span><span class="text-xs bg-[#004098] text-white px-2 py-0.5 rounded-full">휴식</span></div><p class="text-sm text-slate-700">클락 새벽 도착 → 전용 벤 이동 · 캠퍼스 새벽 도착 · 월요일 종일 휴식 (정규 수업은 05/19 수요일부터 예정)</p><img src="assets/images/day2-clark.jpg" alt="클락국제공항" class="schedule-thumb"></div>
+                        <div class="bg-white border-slate-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day3" class="text-[#004098] scroll-mt-28">3일차</strong><span class="text-sm text-slate-500">05/18(화)</span><span class="text-xs bg-[#004098] text-white px-2 py-0.5 rounded-full">OT</span></div><p class="text-sm text-slate-700">오전 휴식 · 점심 후 신입생 일정 · 레벨테스트·OT·캠퍼스투어 (수업은 05/19부터 예정)</p></div>
+                        <div class="bg-blue-50 border-blue-100 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day4" class="text-[#004098] scroll-mt-28">4일차</strong><span class="text-sm text-slate-500">05/19(수)</span><span class="text-xs bg-[#004098] text-white px-2 py-0.5 rounded-full">수업 개시</span></div><p class="text-sm text-slate-700">캠프 커리큘럼 정규 수업 개시 — 1:1 4 · Group 2 · Option 2 · Evening 1 (단어)</p></div>
+                        <div class="bg-emerald-50 border-emerald-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day5" class="text-[#004098] scroll-mt-28">5일차</strong><span class="text-sm text-slate-500">05/20(목)</span><span class="text-xs bg-[#004098] text-white px-2 py-0.5 rounded-full">현지학교</span></div><p class="text-sm text-slate-700">캠프 커리큘럼 정규 수업 · 현지학교 방문 ① (예정 · 방문 학교는 JIC 배정)</p><img src="assets/images/day5-school.jpg" alt="바기오 현지학교 참고 이미지" class="schedule-thumb"></div>
+                        <div class="bg-white border-slate-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day6" class="text-[#004098] scroll-mt-28">6일차</strong><span class="text-sm text-slate-500">05/21(금)</span></div><p class="text-sm text-slate-700">캠프 커리큘럼 정규 수업 · 1주차 마무리</p></div>
+                        <div class="bg-amber-50 border-amber-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day7" class="text-[#004098] scroll-mt-28">7일차</strong><span class="text-sm text-slate-500">05/22(토)</span><span class="text-xs bg-[#004098] text-white px-2 py-0.5 rounded-full">교외</span></div><p class="text-sm text-slate-700">산후안 서핑 또는 온천 (미정) · 래쉬가드·선크림</p><img src="assets/images/day7-sanjuan.jpg" alt="산후안 해변" class="schedule-thumb"></div>
+                        <div class="bg-amber-50 border-amber-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day8" class="text-[#004098] scroll-mt-28">8일차</strong><span class="text-sm text-slate-500">05/23(일)</span><span class="text-xs bg-[#004098] text-white px-2 py-0.5 rounded-full">시티투어</span></div><p class="text-sm text-slate-700">바기오 시티투어 (2주차 일요일)</p><img src="assets/images/day8-minesview.jpg" alt="바기오 마인즈뷰" class="schedule-thumb"></div>
+                        <div class="bg-white border-slate-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day9" class="text-[#004098] scroll-mt-28">9일차</strong><span class="text-sm text-slate-500">05/24(월)</span></div><p class="text-sm text-slate-700">2주차 캠프 커리큘럼 정규 수업</p></div>
+                        <div class="bg-emerald-50 border-emerald-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day10" class="text-[#004098] scroll-mt-28">10일차</strong><span class="text-sm text-slate-500">05/25(화)</span><span class="text-xs bg-[#004098] text-white px-2 py-0.5 rounded-full">현지학교</span></div><p class="text-sm text-slate-700">캠프 커리큘럼 정규 수업 · 현지학교 방문 ② (예정 · 방문 학교는 JIC 배정)</p><img src="assets/images/day5-school.jpg" alt="바기오 현지학교 참고 이미지" class="schedule-thumb"></div>
+                        <div class="bg-white border-slate-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day11" class="text-[#004098] scroll-mt-28">11일차</strong><span class="text-sm text-slate-500">05/26(수)</span></div><p class="text-sm text-slate-700">캠프 커리큘럼 정규 수업 (2주차 · 주니어 캠프 일과)</p></div>
+                        <div class="bg-white border-slate-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day12" class="text-[#004098] scroll-mt-28">12일차</strong><span class="text-sm text-slate-500">05/27(목)</span></div><p class="text-sm text-slate-700">마지막 평일 수업 · 2주차 학습 마무리</p></div>
+                        <div class="bg-green-50 border-green-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day13" class="text-[#004098] scroll-mt-28">13일차</strong><span class="text-sm text-slate-500">05/28(금)</span><span class="text-xs bg-[#004098] text-white px-2 py-0.5 rounded-full">졸업</span></div><p class="text-sm text-slate-700">오전 짐 정리 · 오후 졸업식 · 저녁 클락 이동</p></div>
+                        <div class="bg-green-50 border-green-200 border rounded-r-xl p-4 ml-4 relative"><span class="absolute -left-[1.35rem] top-4 w-3 h-3 rounded-full bg-[#004098] border-2 border-white"></span><div class="flex flex-wrap gap-2 items-baseline mb-1"><strong id="day14" class="text-[#004098] scroll-mt-28">14일차</strong><span class="text-sm text-slate-500">05/29(토)</span><span class="text-xs bg-[#004098] text-white px-2 py-0.5 rounded-full">귀국</span></div><p class="text-sm text-slate-700">클락 새벽 출발 (편명·시각 미정) → 인천 아침 도착 · 귀가</p></div>
+                                        </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="map-section" class="py-16 bg-white border-t border-slate-200">
+            <div class="container mx-auto px-4 max-w-6xl">
+                <div class="text-center mb-8">
+                    <span class="text-[#004098] font-black tracking-widest text-xs uppercase">ANIMATED ROUTE MAP</span>
+                    <h2 class="text-3xl font-bold text-slate-800 mt-2">한눈에 보는 동선 지도</h2>
+                    <p class="text-sm text-slate-500 mt-2">항공 구간은 점선, 현지 이동은 실제 도로 기준입니다. 현지학교 위치는 배정 후 업데이트됩니다.</p>
+                </div>
+                <div class="flex flex-nowrap md:flex-wrap gap-2 justify-start md:justify-center mb-5 md:mb-6 overflow-x-auto px-1 -mx-1">
+                    <button type="button" onclick="changeMapAndTab('all')" id="btn-map-all" class="map-tab-btn active shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-[#004098] text-white border-[#004098] shadow-sm">전체 여정</button>
+                    <button type="button" onclick="changeMapAndTab('day1')" id="btn-map-day1" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">1일차</button>
+                    <button type="button" onclick="changeMapAndTab('day2')" id="btn-map-day2" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">2일차</button>
+                    <button type="button" onclick="changeMapAndTab('day3')" id="btn-map-day3" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">3일차</button>
+                    <button type="button" onclick="changeMapAndTab('day4')" id="btn-map-day4" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">4일차</button>
+                    <button type="button" onclick="changeMapAndTab('day5')" id="btn-map-day5" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">5일차 학교</button>
+                    <button type="button" onclick="changeMapAndTab('day6')" id="btn-map-day6" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">6일차</button>
+                    <button type="button" onclick="changeMapAndTab('day7')" id="btn-map-day7" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">7일차 서핑</button>
+                    <button type="button" onclick="changeMapAndTab('day8')" id="btn-map-day8" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">8일차 시티투어</button>
+                    <button type="button" onclick="changeMapAndTab('day9')" id="btn-map-day9" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">9일차</button>
+                    <button type="button" onclick="changeMapAndTab('day10')" id="btn-map-day10" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">10일차 학교</button>
+                    <button type="button" onclick="changeMapAndTab('day11')" id="btn-map-day11" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">11일차</button>
+                    <button type="button" onclick="changeMapAndTab('day12')" id="btn-map-day12" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">12일차</button>
+                    <button type="button" onclick="changeMapAndTab('day13')" id="btn-map-day13" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">13일차</button>
+                    <button type="button" onclick="changeMapAndTab('day14')" id="btn-map-day14" class="map-tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">14일차 귀국</button>
+                </div>
+                <div id="map-wrap" class="max-w-5xl mx-auto border border-slate-200 rounded-2xl p-1 shadow-lg bg-white relative z-0">
+                    <div id="map"></div>
+                    <div id="map-distance" class="hidden">
+                        <p class="text-[10px] font-bold text-slate-400 tracking-wide">대략 이동</p>
+                        <p id="map-distance-leg" class="font-bold text-xs text-slate-800 leading-snug mt-0.5"></p>
+                        <p id="map-distance-time" class="font-black text-sm text-[#004098] mt-0.5 leading-snug"></p>
+                        <p id="map-distance-km" class="text-[10px] font-bold text-slate-500 mt-0.5"></p>
+                    </div>
+                    <div class="map-zoom-btns">
+                        <button type="button" onclick="mapZoom(1)" aria-label="줌인">+</button>
+                        <button type="button" onclick="mapZoom(-1)" aria-label="줌아웃">−</button>
+                    </div>
+                </div>
+                <p id="map-hint" class="text-center text-xs text-[#004098] font-bold mt-4">전체 여정 — 인천 ↔ 클락 직항(점선) + 바기오·산후안 전용 차량 실제 도로 동선</p>
+            </div>
+        </section>
+
+        <!-- 입국·eTravel·픽업 (JIC 출국전 OT 반영) -->
+        <section id="entry" class="py-20 bg-amber-50 border-t border-amber-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <span class="inline-block bg-amber-600 text-white text-xs px-3 py-1 rounded-full font-bold shadow-sm mb-3">JIC 출국전 OT 공유자료</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">필리핀 입국 · eTravel · 클락 픽업</h2>
+                    <p class="text-slate-600 mt-2">어학원 OT 자료 기준 · 단체는 전용 벤 이동이며, 아래는 입국·비상 연락용 핵심 안내입니다.</p>
+                </div>
+
+                <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white rounded-2xl shadow-md border border-amber-100 p-6">
+                        <h3 class="font-bold text-lg text-slate-800 mb-4"><i class="fa-solid fa-passport text-amber-600 mr-2"></i>입국 시 준비 서류</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex gap-2"><span class="text-amber-600 font-bold">1</span><span><strong>여권</strong> — 도착일 기준 유효기간 6개월 이상 · 분실 대비 사본 지참</span></li>
+                            <li class="flex gap-2"><span class="text-amber-600 font-bold">2</span><span><strong>왕복 E-티켓</strong> — 발권 후 승객·여정 확인</span></li>
+                            <li class="flex gap-2"><span class="text-amber-600 font-bold">3</span><span><strong>여행자 보험</strong> — 체류 기간 보장 영문 증서</span></li>
+                            <li class="flex gap-2"><span class="text-amber-600 font-bold">4</span><span><strong>eTravel QR</strong> — 출발 72시간 이내 등록 · 이미지 저장</span></li>
+                        </ul>
+                        <p class="text-xs text-slate-500 mt-3">※ 2주 단기 캠프는 학원 입학허가증을 별도 발급하지 않는 경우가 많습니다. 단체 인솔·전용 벤 이동 기준으로 준비합니다.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-md border border-amber-100 p-6">
+                        <h3 class="font-bold text-lg text-slate-800 mb-4"><i class="fa-solid fa-comments text-amber-600 mr-2"></i>입국심사 예상 질문</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-amber-50 rounded-xl p-3 border border-amber-100">
+                                <p class="font-bold text-slate-800">What is your purpose here in the Philippines?</p>
+                                <p class="text-amber-800 mt-1">→ Study English</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-3 border border-amber-100">
+                                <p class="font-bold text-slate-800">Where are you going?</p>
+                                <p class="text-amber-800 mt-1">→ I will go to Baguio City</p>
+                            </div>
+                            <p class="text-xs text-slate-500">요청 시 왕복 항공권·eTravel QR을 제시합니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-md border border-sky-100 p-6 md:p-8 mb-8">
+                    <div class="flex flex-wrap items-center gap-2 mb-4">
+                        <h3 class="font-bold text-xl text-[#004098]"><i class="fa-solid fa-qrcode mr-2"></i>eTravel 등록 가이드</h3>
+                        <a href="https://etravel.gov.ph/" target="_blank" rel="noopener" class="text-xs font-bold bg-sky-600 text-white px-3 py-1 rounded-full hover:bg-sky-700">etravel.gov.ph 바로가기</a>
+                    </div>
+                    <ul class="text-sm text-slate-700 space-y-2 mb-5">
+                        <li>• 나이·국적 무관, <strong>필리핀 입국 시 전원 QR 필수</strong> (출국 시에는 작성 불필요)</li>
+                        <li>• <strong>항공기 탑승 시각 기준 72시간 이내</strong>부터 무료 등록 · 결제 요구 사이트는 사칭</li>
+                        <li>• 여권과 <strong>이름·여권번호 동일</strong>하게 입력 (Arrival Card·세관신고서 겸용)</li>
+                        <li>• QR 발급 즉시 이미지 저장 → 공항에서 검역·입국 직원에게 제시</li>
+                    </ul>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm">
+                        <p class="font-bold text-slate-800 mb-1">숙소(학원) 주소 입력 참고</p>
+                        <p class="text-slate-700 leading-relaxed">통리초는 <strong>JIC Green Valley Premium Campus (Dontogan)</strong>를 이용합니다. eTravel·입학서류에 적힌 학원 주소를 그대로 사용하세요.</p>
+                        <p class="text-xs text-slate-500 mt-2">OT 자료 참고 주소(Camp 7 본원): #73 Del Nacia Apts., Upper West Camp 7, Kennon Road, Baguio City, Philippines 2600</p>
+                        <p class="text-xs text-slate-500 mt-1">학원 전화: 074-620-3949</p>
+                    </div>
+                </div>
+
+                <div id="pickup" class="max-w-5xl mx-auto bg-white rounded-2xl shadow-md border border-emerald-100 p-6 md:p-8">
+                    <h3 class="font-bold text-xl text-emerald-800 mb-2"><i class="fa-solid fa-van-shuttle mr-2"></i>클락 공항 도착 · 픽업 안내</h3>
+                    <p class="text-sm text-slate-600 mb-5">본 행사는 <strong>전용 벤</strong>으로 캠퍼스 이동합니다. 아래는 JIC OT 기준 픽업 장소·비상 연락처입니다.</p>
+                    <div class="grid sm:grid-cols-3 gap-3 mb-5">
+                        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-4 text-center">
+                            <p class="text-xs text-emerald-700 font-bold mb-1">CLARK AIRPORT</p>
+                            <p class="font-extrabold text-slate-800 text-lg">BAY 3 앞</p>
+                            <p class="text-xs text-slate-500 mt-1">출구 후 건물 밖 → BAY 3</p>
+                        </div>
+                        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-4 text-center">
+                            <p class="text-xs text-emerald-700 font-bold mb-1">픽업 표지</p>
+                            <p class="font-extrabold text-slate-800 text-lg">BESA 피켓</p>
+                            <p class="text-xs text-slate-500 mt-1">유니폼·피켓 확인 후 탑승</p>
+                        </div>
+                        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-4 text-center">
+                            <p class="text-xs text-emerald-700 font-bold mb-1">대기 요령</p>
+                            <p class="font-extrabold text-slate-800 text-lg">픽업 장소 대기</p>
+                            <p class="text-xs text-slate-500 mt-1">조기 도착 시 터미널 내부 대기</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                            <p class="font-bold text-slate-800 mb-2">픽업·한국인 스텝 연락처</p>
+                            <ul class="space-y-1.5 text-slate-700">
+                                <li>• +63 936 936 1833 · 카카오톡 <strong>JICbaguio</strong></li>
+                                <li>• +63 917 513 9415 · 카카오톡 <strong>iczzangna</strong></li>
+                                <li class="text-xs text-slate-500">필리핀 유심: 0936 936 1833 / 0917 513 9415</li>
+                            </ul>
+                        </div>
+                        <div class="bg-amber-50 rounded-xl p-4 border border-amber-200">
+                            <p class="font-bold text-amber-900 mb-2">유의 사항</p>
+                            <ul class="space-y-1 text-amber-900/90 text-xs leading-relaxed">
+                                <li>• 출발 전 픽업 담당 카카오톡 ID를 미리 등록해 두세요.</li>
+                                <li>• 비상상황이 아니면 다른 장소로 먼저 이동하지 마세요.</li>
+                                <li>• 항공기 연착·현지 사정으로 출발이 지연될 수 있습니다.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 좌석·체크인 · 보조배터리 -->
+        <section id="seat-checkin" class="py-20 bg-sky-50/70 border-t border-sky-100">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="text-center mb-8">
+                    <span class="inline-block bg-[#004098] text-white text-xs px-3 py-1 rounded-full font-bold shadow-sm mb-3">인천 ↔ 클락 · 항공 안내 초안</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800">사전좌석배정 · 온라인 체크인 안내</h2>
+                    <p class="text-slate-600 mt-2 text-sm">편명·출발 시각은 발권 전 안내 초안입니다. 항공권 발권(E-티켓 발행) 완료 후 실제 항공사 기준으로 다시 안내드립니다.</p>
+                </div>
+                <div id="flight" class="bg-white rounded-3xl shadow-md border border-sky-100 p-6 md:p-8 mb-5">
+                    <div class="grid sm:grid-cols-2 gap-3 mb-5">
+                        <div class="rounded-2xl bg-sky-50 border border-sky-100 p-4">
+                            <p class="font-bold text-slate-800 text-sm">가는 편 · 인천 → 클락</p>
+                            <span class="inline-block text-[11px] font-bold text-sky-700 bg-white px-2.5 py-0.5 rounded-full border border-sky-200 mt-1">05/16(일) 심야 출발 · 05/17(월) 새벽 도착 예정</span>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">초등 단체·인솔교사 동행입니다. 항공권 발권(E-티켓 발행) 후 항공사 앱에서 온라인 체크인 가능 여부를 확인해 주세요. 출발 시각은 발권 후 안내합니다.</p>
+                        </div>
+                        <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
+                            <p class="font-bold text-slate-800 text-sm">오는 편 · 클락 → 인천</p>
+                            <span class="inline-block text-[11px] font-bold text-emerald-700 bg-white px-2.5 py-0.5 rounded-full border border-emerald-200 mt-1">05/29(토) 새벽 출발 · 같은 날 아침 인천 도착 예정</span>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">클락 출발도 발권 완료 후 온라인 체크인 가능 여부를 앱에서 확인하고, 불가 시 공항 카운터에서 수속합니다.</p>
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900 mb-5 leading-relaxed space-y-1.5">
+                        <p>• 인솔교사와 함께 공항 카운터에서 수속하며, 일행 여권을 함께 제시하면 인접 좌석을 요청할 수 있습니다.</p>
+                        <p>• 온라인 체크인이 열리면 좌석 확인만 하고, 배정이 다르게 보여도 임의로 변경하지 마세요.</p>
+                        <p>• 위탁 수하물이 있으면 카운터에서 수속을 마친 뒤 보안검색으로 이동합니다.</p>
+                    </div>
+                </div>
+                <div id="powerbank" class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 md:p-8 mb-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="bg-slate-700 text-white w-9 h-9 rounded-xl flex items-center justify-center text-sm shadow-sm shrink-0"><i class="fa-solid fa-battery-half"></i></span>
+                            <div class="min-w-0 text-left">
+                                <h3 class="font-extrabold text-slate-800 text-base md:text-lg leading-snug">보조배터리 · 전자담배 기내반입</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">항공사 공통 안전 규정 · 출국 전 확인</p>
+                            </div>
+                        </div>
+                        <span class="bg-slate-50 text-slate-700 border border-slate-200 text-[11px] font-extrabold px-3 py-1 rounded-full shrink-0">위탁 수하물 절대 금지</span>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-ban text-slate-600 mt-0.5 shrink-0"></i>
+                            <div><p class="font-bold text-slate-800 text-sm">기내 사용·충전 금지</p><p class="text-xs text-slate-600 mt-0.5 leading-relaxed">위탁 가방 금지 · 기내에서도 사용·충전 불가</p></div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-suitcase-rolling text-slate-600 mt-0.5 shrink-0"></i>
+                            <div><p class="font-bold text-slate-800 text-sm">머리 위 선반 보관 불가</p><p class="text-xs text-slate-600 mt-0.5 leading-relaxed">직접 휴대 또는 앞좌석 주머니에 보관</p></div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-shield-halved text-slate-600 mt-0.5 shrink-0"></i>
+                            <div><p class="font-bold text-slate-800 text-sm">단락 방지 필수</p><p class="text-xs text-slate-600 mt-0.5 leading-relaxed">절연테이프·투명 비닐백 · 전자담배 전원 OFF</p></div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-bolt text-slate-600 mt-0.5 shrink-0"></i>
+                            <div><p class="font-bold text-slate-800 text-sm">용량 · 개수 제한</p><p class="text-xs text-slate-600 mt-0.5 leading-relaxed">1인 최대 2개 · 160Wh 초과 불가 (100~160Wh 카운터 승인)</p></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-xs text-slate-500">※ 항공사 정책·당일 공항 사정에 따라 변동될 수 있습니다.</p>
+            </div>
+        </section>
+
+        <!-- Academy -->
+        <section id="academy" class="py-20 bg-white border-t">
+            <span id="hotel" class="hidden"></span>
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <span class="text-slate-500 font-bold tracking-wider uppercase">Academy Details</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">JIC Tutorial Language Inc. — Green Valley Premium Campus</h2>
+                    <p class="text-slate-500 mt-2">공식 브로슈어(2023 Green Valley) 기준 캠퍼스·커리큘럼 안내</p>
+                </div>
+
+                <div class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-lg p-6 md:p-10">
+                    <div class="flex flex-wrap items-center gap-3 mb-8">
+                        <h3 class="text-2xl font-bold text-blue-700">JIC Green Valley Premium Campus</h3>
+                        <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded font-bold">Baguio City, Philippines</span>
+                        <a href="https://baguio-jic.com/ko/" target="_blank" rel="noopener" class="text-sm text-blue-600 hover:underline ml-auto"><i class="fa-solid fa-globe mr-1"></i>baguio-jic.com</a>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 mb-10">
+                        <div class="space-y-4 text-slate-700">
+                            <div class="bg-slate-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-lg mb-2"><i class="fa-solid fa-circle-check text-blue-500 mr-2"></i>캠퍼스 개요</h4>
+                                <ul class="list-disc list-inside space-y-1 text-sm">
+                                    <li><strong>위치:</strong> 바기오 그린밸리 — 연중 서늘한 필리핀 Summer Capital · <a href="https://map.kakao.com/link/map/JIC%20Green%20Valley%20Premium%20Campus,16.37985,120.57279" target="_blank" rel="noopener" class="text-blue-600 hover:underline">카카오맵에서 위치 보기</a></li>
+                                    <li><strong>규모:</strong> 약 10,000㎡ (약 3,000평) 대형 캠퍼스</li>
+                                    <li><strong>기숙사:</strong> 2023년 리모델링 — Single / Double / Quad Room</li>
+                                    <li><strong>식사:</strong> 주중 3식 제공 · 주말 09:00~12:00 브런치(2회) · 주말 저녁 도시락</li>
+                                    <li><strong>기타:</strong> 세탁·청소 서비스 포함</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2"><i class="fa-solid fa-book text-blue-500 mr-2"></i>통리초 맞춤 과정: 캠프 커리큘럼</h4>
+                                <p class="text-sm mb-2">TEP 코스가 아닌, 통리초등학교 전용 캠프 커리큘럼으로 진행됩니다. TEP 교재는 사용하지 않습니다.</p>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-sm border border-slate-200 rounded-lg">
+                                        <thead class="bg-blue-50">
+                                            <tr>
+                                                <th class="p-2 border-b text-left">구분</th>
+                                                <th class="p-2 border-b">1:1 (영역별)</th>
+                                                <th class="p-2 border-b">Group</th>
+                                                <th class="p-2 border-b">Option</th>
+                                                <th class="p-2 border-b">Evening</th>
+                                                <th class="p-2 border-b">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td class="p-2 font-bold">Camp Curriculum</td><td class="p-2 text-center">4</td><td class="p-2 text-center">2</td><td class="p-2 text-center">2</td><td class="p-2 text-center">1*</td><td class="p-2 text-center font-bold">9</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-2">* 저녁 1타임(약 1시간) · 단어 학습 · 레벨 테스트 후 개인별 수업 시간 배정 (주니어 캠프 안내 기준)</p>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg border border-green-200 mt-4">
+                                <h4 class="font-bold text-green-800 mb-2"><i class="fa-solid fa-bus text-green-600 mr-2"></i>포함 체험 프로그램</h4>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>• 교외 액티비티: 1주차 토(05/22) 산후안 서핑 또는 온천 (미정)</li>
+                                    <li>• 2주차 일요일(05/23): 바기오 시티투어</li>
+                                    <li>• 현지학교 방문 2회 (05/20·05/25, 예정 · 방문 학교는 JIC 배정)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <img src="assets/images/campus-dorm.jpg" alt="JIC 프리미엄 기숙사" class="rounded-xl shadow-md w-full h-48 object-cover">
+                            <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                                <h4 class="font-bold text-blue-800 mb-2">📢 Active Learning 컨셉</h4>
+                                <p class="text-sm text-blue-700 leading-relaxed">교실 안의 영어를 넘어, 학생이 직접 참여하는 학습 환경을 제공합니다. 그룹·이브닝 클래스, 바리스타 인턴십, 프레젠테이션, 골프·요가·댄스·음악, 학교 추천 투어 등 다양한 액티비티가 수업과 연계됩니다.</p>
+                            </div>
+                            <div class="text-center">
+                                <a href="#video" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-bold underline">
+                                    <i class="fa-solid fa-video mr-2"></i>캠퍼스 영상 미리보기
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities -->
+        <section id="facilities" class="py-20 bg-slate-50 border-t">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <span class="text-blue-600 font-bold tracking-wider uppercase">Campus Facilities</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">JIC Green Valley 캠퍼스 시설</h2>
+                    <p class="text-slate-500 mt-2">캠퍼스 울타리 안에서 학습·생활·휴식이 가능한 올인원 환경</p>
+                </div>
+                <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-slate-200 hover-zoom">
+                        <img src="assets/images/campus-map.jpg" alt="JIC 캠퍼스 맵" class="w-full h-56 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg">캠퍼스 맵</h3>
+                            <p class="text-sm text-slate-600 mt-1">Academic Building, Dormitories, North/South Field, Gym, K-Store, Cafeteria, Fish Pond</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-slate-200 hover-zoom">
+                        <img src="assets/images/campus-leisure.jpg" alt="JIC Student Leisure Center" class="w-full h-56 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg">Student Leisure Center</h3>
+                            <p class="text-sm text-slate-600 mt-1">라운지, 미니 극장, 당구·탁구, 마사지룸, 마사지 체어, 클리닉</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-slate-200 hover-zoom">
+                        <img src="assets/images/campus-facilities.jpg" alt="JIC 캠퍼스 부대시설" class="w-full h-56 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg">Academic & Outdoor</h3>
+                            <p class="text-sm text-slate-600 mt-1">1:1·그룹 교실, Presentation Room, Gym, 골프 연습장, North Park</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-slate-200 hover-zoom">
+                        <img src="assets/images/campus-dorm.jpg" alt="JIC 기숙사" class="w-full h-56 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg">프리미엄 기숙사</h3>
+                            <p class="text-sm text-slate-600 mt-1">2023년 리모델링 · 개별 샤워·화장실 · 주중 3식 · 주말 브런치·도시락</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 캠프 생활 규칙 (Junior Winter Camp 자료) -->
+        <section id="camp-life" class="py-20 bg-white border-t">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <span class="text-indigo-600 font-bold tracking-wider uppercase">Junior Camp Rules</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">JIC 주니어 캠프 생활 안내</h2>
+                    <p class="text-slate-500 mt-2">어학원 공유 자료 기준 · 학습 집중을 위한 생활 수칙</p>
+                </div>
+                <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-6">
+                        <h3 class="font-bold text-indigo-900 text-lg mb-3"><i class="fa-solid fa-mobile-screen mr-2"></i>휴대폰 · 전자기기</h3>
+                        <ul class="text-sm text-indigo-950/90 space-y-2 leading-relaxed">
+                            <li>• 학습용 <strong>노트북·전자사전</strong>을 제외한 전자기기 반입은 제한됩니다.</li>
+                            <li>• <strong>휴대폰 지참 시 학원에서 보관</strong>하며, 캠프 종료 후 돌려드립니다.</li>
+                            <li>• 주중 휴대폰 사용이 어려우니 <strong>전자사전·손목시계(알람시계)</strong>를 꼭 준비해 주세요.</li>
+                            <li>• 인터넷 강의용 태블릿은 지정 시간에만 사용 후 사무실 보관이 가능합니다.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                        <h3 class="font-bold text-slate-800 text-lg mb-3"><i class="fa-solid fa-shirt mr-2"></i>이름표 · 짐 꾸리기</h3>
+                        <ul class="text-sm text-slate-700 space-y-2 leading-relaxed">
+                            <li>• 수건·옷·양말·속옷·개인용품에는 <strong>아이가 구별할 수 있도록 이름</strong>을 적어 주세요.</li>
+                            <li>• 자외선에 옷·수건이 상할 수 있어 <strong>저렴하고 편안한 옷</strong> 위주로 준비합니다.</li>
+                            <li>• 귀국 시 교재·기념품으로 짐이 늘어나니 <strong>여유 있는 캐리어</strong>를 준비해 주세요.</li>
+                            <li>• 학년 수준에 맞는 <strong>수학 문제집 1권</strong>을 지참합니다 (자율학습·숙제용).</li>
+                        </ul>
+                    </div>
+                    <div class="bg-sky-50 border border-sky-100 rounded-2xl p-6 md:col-span-2">
+                        <h3 class="font-bold text-sky-900 text-lg mb-3"><i class="fa-solid fa-book-open mr-2"></i>학습·생활 준비 팁</h3>
+                        <div class="grid sm:grid-cols-3 gap-3 text-sm text-sky-950/90">
+                            <div class="bg-white/80 rounded-xl p-3 border border-sky-100"><strong>학습</strong><br>필기구·연습장·수첩·포스트잇 · 영어/문법·회화 참고서</div>
+                            <div class="bg-white/80 rounded-xl p-3 border border-sky-100"><strong>생활</strong><br>세면도구·수건 여분 · 개인 물병 · 접이식 우산 · 11자형 콘센트/연장선(필요 시)</div>
+                            <div class="bg-white/80 rounded-xl p-3 border border-sky-100"><strong>건강</strong><br>상비약·복용 영양제(아침 식후 복용 지도) · 물놀이용 래쉬가드·수경</div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-4">※ 액티비티 순서·장소는 현지 사정에 의해 변경될 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule -->
+        <section id="curriculum" class="py-20 bg-white border-t">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="text-blue-600 font-bold tracking-wider uppercase">Detail Schedule</span>
+                    <div class="flex flex-wrap items-center justify-center gap-3 mt-2">
+                        <h2 class="text-3xl md:text-4xl font-bold">JIC Green Valley 일일 시간표 (예시)</h2>
+                    </div>
+                    <p class="text-slate-500 mt-2">캠프 커리큘럼 기준 예시 일정 · 학생마다 수업 시간이 상이합니다</p>
+
+                </div>
+
+                <div class="max-w-5xl mx-auto mb-6 custom-alert p-4 rounded-lg shadow-sm flex items-start">
+                    <div class="text-sky-600 text-xl mr-3 flex-shrink-0 mt-0.5"><i class="fa-solid fa-circle-info"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sky-800 text-sm md:text-base">맞춤형 일정 안내 및 학습 결과 리포트</h4>
+                        <p class="text-slate-700 text-xs md:text-sm mt-1 leading-relaxed">
+                            본 시간표는 <strong class="bg-yellow-200 px-1 rounded">캠프 커리큘럼 기준 예시</strong>이며, 레벨 테스트 후 학생마다 수업 시간·과목 배정이 달라질 수 있습니다.<br>
+                            <strong class="text-sky-700">데일리 리포트는 전송하지 않으며</strong>, 졸업 후 학교 측에 구글 드라이브 링크로 아이들의 <strong>성적·사진·영상</strong> 등을 일괄 전달해 드립니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="max-w-6xl mx-auto bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden">
+                    <div class="p-4 md:p-6 bg-slate-50 border-b flex justify-between items-center">
+                        <h3 class="text-xl md:text-2xl font-bold text-blue-800">바기오 JIC — 캠프 커리큘럼 일과 (예시)</h3>
+                        <span class="text-xs text-slate-500 bg-white px-2 py-1 rounded border">* 모바일 좌우 스크롤</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse schedule-table min-w-[800px]">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 text-sm uppercase tracking-wider">
+                                    <th class="p-4 border-b w-1/6">Time</th>
+                                    <th class="p-4 border-b w-1/6">Activity</th>
+                                    <th class="p-4 border-b w-2/6">평일 (월~금)</th>
+                                    <th class="p-4 border-b w-2/6 bg-slate-200">주말 (토/일)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedule-body" class="text-sm md:text-base text-slate-700"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video -->
+        <section id="video" class="py-20 bg-slate-50 border-t">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <span class="text-sky-600 font-bold tracking-wider uppercase">Video Tour</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">JIC Green Valley 현장 미리보기</h2>
+                </div>
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white p-4 rounded-2xl shadow-lg border border-slate-200">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-bold">Premium Campus</span>
+                            <h4 class="font-bold text-lg">바기오 JIC Green Valley 프리미엄 캠퍼스</h4>
+                        </div>
+                        <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 cursor-pointer group" onclick="playVideo(this, 'gDj2DSw6iIM')">
+                            <img src="https://img.youtube.com/vi/gDj2DSw6iIM/hqdefault.jpg" alt="JIC Video Thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute inset-0 flex items-center justify-center play-overlay">
+                                <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
+                                    <span class="text-white text-3xl ml-2">▶</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-sm text-slate-600">JIC Green Valley 프리미엄 캠퍼스 시설·기숙사·수업 환경을 영상으로 확인하세요.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checklist & Memo -->
+        <section id="mynote" class="py-20 bg-white border-t">
+            <span id="check" class="hidden"></span>
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4"><i class="fa-solid fa-suitcase-rolling text-sky-600"></i> 스마트 준비물 체크</h2>
+                <div class="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+                    <div id="checklist" class="bg-white p-6 rounded-2xl shadow-lg border border-slate-200">
+                        <h3 class="text-xl font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-list-check text-green-600"></i> 어학연수 준비물</h3>
+                        <p class="text-sm text-slate-500 mb-6 border-b pb-4">바기오는 연중 서늘합니다. 긴팔·바람막이·전자사전·알람시계를 챙기고, 옷·수건에는 이름을 적어 주세요. 휴대폰은 학원 보관이 원칙입니다.</p>
+                        <div id="checklist-container" class="space-y-3 h-[400px] overflow-y-auto pr-2"></div>
+                        <div class="mt-6 text-center">
+                            <button onclick="resetChecklist()" class="text-xs text-slate-400 underline hover:text-slate-600">체크리스트 초기화</button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <h3 class="text-xl font-bold mb-4 flex items-center gap-2 px-2"><i class="fa-solid fa-pen-to-square text-yellow-600"></i> MY 노트 (회의 메모)</h3>
+                        <div class="relative flex-grow">
+                            <textarea id="travel-memo" class="notepad w-full h-[480px] p-6 text-lg text-slate-800 resize-none rounded-lg" placeholder="학부모 미팅 내용, 학교 요청 사항, 학생 특이사항 등을 적어두세요.&#10;인터넷이 끊겨도 이 기기에 자동 저장됩니다."></textarea>
+                            <div id="save-status" class="absolute bottom-4 right-4 text-xs text-slate-500 bg-white/50 px-2 py-1 rounded">자동 저장 대기중...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety -->
+        <section id="safety" class="py-20 bg-slate-50 border-t">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">🚨 긴급상황 발생 시 대처방안</h2>
+                    <p class="text-slate-500 mt-3 font-medium">안전사고 및 긴급 상황에 대비한 행동 요령을 반드시 숙지해 주세요.</p>
+                </div>
+                <div class="max-w-3xl mx-auto">
+                    <div class="bg-red-50 p-8 md:p-12 rounded-[2.5rem] border border-red-100 shadow-xl relative overflow-hidden text-center group">
+                        <div class="absolute -right-10 -top-10 text-red-100/50 text-[150px] z-0 pointer-events-none"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="relative z-10">
+                            <div class="inline-block bg-red-600 text-white text-xs font-bold px-4 py-1.5 rounded-full mb-6 tracking-widest">투어메이커 독자 기술</div>
+                            <h3 class="text-2xl md:text-3xl font-black mb-4 text-slate-900">투어메이커 안전 매뉴얼 (T-safe24)</h3>
+                            <p class="text-base md:text-lg text-slate-700 mb-8 leading-relaxed">사용자 실행형 긴급지원 시스템으로,<br class="hidden md:block"> 현장에서 즉각적으로 활용할 수 있는 안전 매뉴얼입니다.</p>
+                            <div class="inline-block text-left bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-red-50 mb-8 w-full max-w-lg">
+                                <ul class="text-sm md:text-base text-slate-800 space-y-4 font-bold">
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-red-600 mr-4 text-lg"></i>위치 기반 긴급 지원 (인근 병원/경찰서 탐색)</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-red-600 mr-4 text-lg"></i>사용자 요청형 SOS 위치 전송</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-red-600 mr-4 text-lg"></i>긴급 상황 대응용 위치 공유 시스템</li>
+                                </ul>
+                            </div>
+                            <p class="text-[11px] md:text-xs text-slate-500 mb-8 font-medium">※ 본 시스템은 상시 자동 추적(관제)이 아닌, 필요 시 사용자의 실행으로 구동되는 안심 보조 도구입니다.</p>
+                            <a href="https://indadady.github.io/T-safe24/" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white font-black py-4 px-10 rounded-xl transition-all shadow-lg text-lg transform hover:-translate-y-1">
+                                매뉴얼 확인하기 <i class="fa-solid fa-arrow-up-right-from-square ml-3"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="py-20 bg-white border-t">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-2xl font-bold mb-8">투어메이커 담당자</h2>
+                <div class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-lg border-2 border-sky-400">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker Logo" class="h-8 mx-auto mb-4">
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">어학연수 전담팀</h3>
+                    <p class="text-slate-600 mb-4">최적의 일정과 프로그램 퀄리티로 보답하겠습니다.</p>
+                    <div class="space-y-2">
+                        <p class="font-medium text-slate-700">총괄: 이재명 대표 <a href="tel:01094437881" class="text-blue-600 ml-2">010-9443-7881</a></p>
+                        <p class="font-medium text-slate-700">실무: 조혁 이사 <a href="tel:01042494026" class="text-blue-600 ml-2">010-4249-4026</a></p>
+                        <p class="font-medium text-slate-700 mt-3 pt-3 border-t">JIC 픽업 카카오톡: <strong class="text-yellow-700">JICbaguio</strong> · +63 936 936 1833</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ESG / DX -->
+        <section id="esg" class="py-16 bg-slate-100 border-t no-print">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800">ESG 디지털 전환 (DX)</h2>
+                    <p class="text-sm text-slate-500 mt-2">종이 일정표 대신 스마트 가이드북으로 정보 공유 · 현장 문의 최소화</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 text-center">
+                    <p class="text-lg font-extrabold text-slate-800">📊 실시간 가이드북 열람 : <span class="tm-view-count-val text-[#004098]">...</span>회</p>
+                    <p class="text-xs text-slate-500 mt-2">통리초 필리핀 어학연수 전용 스마트 가이드북 누적 열람</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-50 text-slate-600 py-12 border-t border-slate-200 no-print">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto w-full">
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-blue-100 shadow-md mb-5 text-left md:text-center w-full">
+                    <div class="mb-3">
+                        <span class="inline-flex items-center gap-1.5 bg-blue-50 text-[#004098] text-xs font-extrabold px-3 py-1 rounded-full border border-blue-200">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> TOURMAKER SMART GUIDEBOOK
+                        </span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-extrabold text-slate-800 mb-1.5">우리 모임·학교·기관도 스마트 가이드북으로 여행 준비하기</h3>
+                    <p class="text-xs md:text-sm text-slate-500 leading-relaxed mb-5">맞춤 일정표, 입국·픽업 안내, 체크리스트가 담긴 전용 웹 가이드북을 만들어 드립니다.</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <button type="button" onclick="openTmInquiryModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#004098] hover:bg-[#002d6b] text-white font-bold px-6 py-3.5 rounded-2xl shadow-md transition active:scale-95 text-sm">
+                            <i class="fa-solid fa-comments"></i> 투어메이커 맞춤 견적 · 상담 문의
+                        </button>
+                        <a href="https://tourmaker.kr/?utm_source=smart_guidebook&amp;utm_medium=footer_btn&amp;utm_campaign=270516_Philippines" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold px-5 py-3.5 rounded-2xl border border-slate-200 transition text-sm">
+                            투어메이커 홈페이지 <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full mb-5 px-4 py-3 rounded-xl bg-slate-200/70 border border-slate-300 text-[11px] text-slate-600 leading-relaxed text-left">
+                    <p class="font-bold text-slate-800 mb-0.5">
+                        <i class="fa-solid fa-shield-halved text-[#004098] mr-1"></i> 지적재산권 보호 및 외부 유출 금지 안내
+                    </p>
+                    본 스마트 가이드북은 <strong>(주)투어메이커의 고유 지적재산</strong>입니다.
+                    <strong class="tm-client-name">통리초등학교</strong> 전용 제안서·스마트 가이드북이며, 외부 유출 시 <strong>접속 IP 및 열람 횟수(현재 <span class="tm-view-count-val font-extrabold text-red-600">...</span>회)가 자동 기록</strong>됩니다.
+                </div>
+                <div class="pt-4 border-t border-slate-300/50 text-center w-full">
+                    <p class="text-[11px] font-black text-[#004098] mb-2 tracking-wider">[System Powered by TOURMAKER]</p>
+                    <p class="text-xs text-slate-500 font-medium leading-relaxed">통리초등학교 학생들의 꿈을 응원합니다.</p>
+                    <p class="text-[11px] text-slate-700 font-medium mt-3 leading-relaxed">© 2026 이재명 · 투어메이커 스마트 가이드북 플랫폼<br><span class="font-bold text-[#004098]">한국저작권위원회 저작권 등록번호 C-2026-059022</span> (등록일 2026.11.12)</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="tm-inquiry-modal" class="fixed inset-0 z-[120] hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm px-0 sm:px-4 no-print" onclick="closeTmInquiryModal()">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-100" onclick="event.stopPropagation()">
+            <div class="bg-gradient-to-r from-[#004098] to-[#002d6b] p-5 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-extrabold tracking-widest uppercase text-sky-200 block">TOURMAKER CONSULTING DESK</span>
+                    <h3 class="font-bold text-lg mt-0.5">투어메이커 맞춤 여행 · 견적 문의</h3>
+                </div>
+                <button type="button" onclick="closeTmInquiryModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-3 bg-slate-50">
+                <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" onclick="trackTmInquiry('kakao')" class="flex items-center justify-between p-4 rounded-2xl bg-[#FEE500] hover:brightness-95 text-slate-900 shadow-sm transition">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-slate-900/10 flex items-center justify-center text-xl font-black">💬</div>
+                        <div class="text-left">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="font-extrabold text-sm">카카오톡 비즈니스 1:1 상담</span>
+                                <span class="text-[10px] font-extrabold bg-slate-900 text-[#FEE500] px-2 py-0.5 rounded-full">조혁 이사 전담 응대</span>
+                            </div>
+                            <p class="text-xs text-slate-800/80 mt-0.5">희망 여행지·인원·일정을 조혁 이사가 바로 응대합니다</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-700 text-xs"></i>
+                </a>
+                <a id="tm-sms-inquiry-link" href="sms:010-4249-4026" onclick="trackTmInquiry('sms')" class="flex items-center justify-between p-4 rounded-2xl bg-white hover:bg-sky-50 border border-sky-200 text-slate-800 shadow-sm transition">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg"><i class="fa-solid fa-comment-sms"></i></div>
+                        <div class="text-left">
+                            <span class="font-extrabold text-sm block">10초 문자(SMS) 간편 견적 문의</span>
+                            <p class="text-xs text-slate-500 mt-0.5">조혁 이사(010-4249-4026)에게 문의 양식이 자동 입력됩니다</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+                </a>
+                <div class="grid grid-cols-3 gap-2">
+                    <a href="tel:010-4249-4026" onclick="trackTmInquiry('call_jo')" class="p-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left shadow-sm transition">
+                        <p class="text-[10px] font-bold text-emerald-700">현장·카톡·견적</p>
+                        <p class="font-extrabold text-sm text-slate-800 mt-0.5">조혁 이사</p>
+                        <p class="text-[11px] font-bold text-slate-600 mt-1"><i class="fa-solid fa-phone mr-0.5 text-emerald-600"></i>010-4249-4026</p>
+                    </a>
+                    <a href="tel:010-9443-7881" onclick="trackTmInquiry('call_lee')" class="p-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left shadow-sm transition">
+                        <p class="text-[10px] font-bold text-[#004098]">총괄·기획</p>
+                        <p class="font-extrabold text-sm text-slate-800 mt-0.5">이재명 대표</p>
+                        <p class="text-[11px] font-bold text-slate-600 mt-1"><i class="fa-solid fa-phone mr-0.5 text-[#004098]"></i>010-9443-7881</p>
+                    </a>
+                    <a href="tel:033-562-2551" onclick="trackTmInquiry('call_office')" class="p-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left shadow-sm transition">
+                        <p class="text-[10px] font-bold text-slate-500">사무실</p>
+                        <p class="font-extrabold text-sm text-slate-800 mt-0.5">투어메이커</p>
+                        <p class="text-[11px] font-bold text-slate-600 mt-1"><i class="fa-solid fa-phone mr-0.5 text-slate-500"></i>033-562-2551</p>
+                    </a>
+                </div>
+                <a href="https://tourmaker.kr/?utm_source=smart_guidebook&amp;utm_medium=inquiry_modal&amp;utm_campaign=270516_Philippines" target="_blank" rel="noopener" onclick="trackTmInquiry('website')" class="flex items-center justify-between p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-sm"><i class="fa-solid fa-globe text-sky-300"></i></div>
+                        <div class="text-left">
+                            <span class="font-bold text-sm block">공식 홈페이지 &amp; 포트폴리오</span>
+                            <p class="text-[11px] text-slate-300 mt-0.5">tourmaker.kr</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-300"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        const TEST_DATE = "";
+        const EVENT_START = "2027-05-16";
+        const EVENT_END = "2027-05-29";
+        const EVENT_DAYS = {
+            "2027-05-16": "day1", "2027-05-17": "day2", "2027-05-18": "day3", "2027-05-19": "day4",
+            "2027-05-20": "day5", "2027-05-21": "day6", "2027-05-22": "day7", "2027-05-23": "day8",
+            "2027-05-24": "day9", "2027-05-25": "day10", "2027-05-26": "day11", "2027-05-27": "day12",
+            "2027-05-28": "day13", "2027-05-29": "day14"
+        };
+        function getTodayDayKey() { return EVENT_DAYS[getGuidebookToday()] || ""; }
+
+        function getGuidebookToday() {
+            const params = new URLSearchParams(location.search);
+            const q = params.get("test_date") || TEST_DATE;
+            if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+            return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
+        }
+        function ymdDiffDays(a, b) {
+            const [ay, am, ad] = a.split("-").map(Number);
+            const [by, bm, bd] = b.split("-").map(Number);
+            const ua = Date.UTC(ay, am - 1, ad);
+            const ub = Date.UTC(by, bm - 1, bd);
+            return Math.round((ua - ub) / 86400000);
+        }
+        function handlePrint() {
+            const ua = navigator.userAgent || "";
+            if (/KAKAOTALK|NAVER|Line\//i.test(ua) || (/Instagram/i.test(ua)) || (/FBAN|FBAV/i.test(ua))) {
+                alert('이 앱에서는 인쇄가 어려워요.\n다른 브라우저나 PC에서 열어 주세요.');
+                return;
+            }
+            window.print();
+        }
+        function goToTodaySchedule() {
+            const id = EVENT_DAYS[getGuidebookToday()];
+            const el = id ? document.getElementById(id) : document.getElementById("overview");
+            (el || document.getElementById("overview"))?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        function goToTodayRoute() {
+            const dayKey = getTodayDayKey() || "day1";
+            if (typeof changeMapAndTab === "function") changeMapAndTab(dayKey);
+            document.getElementById("map-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        function initEventDayUI() {
+            const today = getGuidebookToday();
+            const bar = document.getElementById("event-day-bar");
+            const inEvent = today >= EVENT_START && today <= EVENT_END;
+            if (bar) bar.classList.toggle("hidden", !inEvent);
+            if (inEvent && EVENT_DAYS[today]) {
+                const el = document.getElementById(EVENT_DAYS[today]);
+                if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "center" }), 400);
+            }
+        }
+
+        const TM_GUIDEBOOK_SLUG = "270516_Philippines";
+        const TM_GUIDEBOOK_NAME = "통리초 필리핀 바기오 어학연수";
+        const TM_CLIENT_NAME = "통리초등학교";
+        document.querySelectorAll(".tm-client-name").forEach((el) => { el.textContent = TM_CLIENT_NAME; });
+        function openTmInquiryModal() {
+            const modal = document.getElementById("tm-inquiry-modal");
+            if (!modal) return;
+            const smsLink = document.getElementById("tm-sms-inquiry-link");
+            if (smsLink) {
+                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+                const body = encodeURIComponent(`[${TM_GUIDEBOOK_NAME} 보고 문의드립니다] 단체/모임명 / 희망지역 / 예상인원 / 출발시기 : `);
+                smsLink.href = `sms:010-4249-4026${isIOS ? "&" : "?"}body=${body}`;
+            }
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            trackTmInquiry("modal_open");
+        }
+        function closeTmInquiryModal() {
+            const modal = document.getElementById("tm-inquiry-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+        function trackTmInquiry(action) {
+            try {
+                if (typeof gtag === "function") {
+                    gtag("event", "tm_guidebook_inquiry", { event_category: "lead", event_label: TM_GUIDEBOOK_SLUG + "_" + action });
+                }
+            } catch (e) {}
+        }
+        async function initTmViewCounter() {
+            const els = document.querySelectorAll(".tm-view-count-val");
+            if (!els.length) return;
+            const hitKey = "tm_hit_" + TM_GUIDEBOOK_SLUG;
+            const cacheKey = "tm_cnt_" + TM_GUIDEBOOK_SLUG;
+            const alreadyHit = sessionStorage.getItem(hitKey);
+            let count = null;
+            try {
+                const mode = alreadyHit ? "get" : "hit";
+                const res = await fetch(`https://abacus.jasoncameron.dev/${mode}/tourmaker.kr/${TM_GUIDEBOOK_SLUG}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (typeof data.value === "number") {
+                        count = data.value;
+                        sessionStorage.setItem(hitKey, "1");
+                    }
+                }
+            } catch (e) {}
+            if (count === null || count === 0) {
+                try {
+                    const res2 = await fetch(`https://tally.yuki.sh/hits/tourmaker/${TM_GUIDEBOOK_SLUG}.json${alreadyHit ? "?mode=read" : ""}`);
+                    if (res2.ok) {
+                        const data2 = await res2.json();
+                        if (typeof data2.visit === "number") {
+                            count = data2.visit;
+                            sessionStorage.setItem(hitKey, "1");
+                        }
+                    }
+                } catch (e) {}
+            }
+            if (count !== null && count > 0) localStorage.setItem(cacheKey, String(count));
+            else count = parseInt(localStorage.getItem(cacheKey) || "1", 10) || 1;
+            els.forEach((el) => { el.textContent = count.toLocaleString(); });
+        }
+        initTmViewCounter();
+        initEventDayUI();
+
+
+        (function initTourmakerIpNotice() {
+            if (window.__TM_IP_NOTICE__) return;
+            window.__TM_IP_NOTICE__ = true;
+            try {
+                console.log(
+                    '%c⛔ TOURMAKER SMART GUIDEBOOK — 지적재산권 보호 문서',
+                    'color:#fff;background:#004098;font-weight:800;padding:10px 14px;border-radius:6px;font-size:13px;'
+                );
+                console.log(
+                    '%c본 문서의 HTML·CSS·JS 구조, UI/UX, 인쇄 레이아웃, ESG 대시보드, D-14 보안 잠금, 지도 동선, 문의 모달 등은 (주)투어메이커의 고유 저작물입니다.\n한국저작권위원회 저작권 등록번호 C-2026-059022 (등록일 2026.11.12)\n무단 복제·소스 도용·재배포·유사 서비스 제작 시 민·형사상 법적 조치가 진행될 수 있습니다.\n© 2026 이재명 · 투어메이커 · tourmaker.kr',
+                    'color:#004098;font-weight:600;line-height:1.7;font-size:12px;'
+                );
+            } catch (e) { /* ignore */ }
+            if (!document.querySelector('[data-tm-ip-trap="C-2026-059022"]')) {
+                const trap = document.createElement('div');
+                trap.className = 'tm-ip-fingerprint tm-sgb-core-v2026 tm-layout-signature';
+                trap.setAttribute('data-tm-ip-trap', 'C-2026-059022');
+                trap.setAttribute('data-tm-owner', 'tourmaker');
+                trap.setAttribute('data-tm-platform', 'smart-guidebook');
+                trap.setAttribute('aria-hidden', 'true');
+                trap.style.cssText = 'position:absolute;left:-99999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;';
+                trap.textContent = 'TOURMAKER_IP_PROTECTED_C-2026-059022';
+                (document.body || document.documentElement).appendChild(trap);
+            }
+        })();
+
+        (function initSecurityShield() {
+            const isEditable = (el) => {
+                if (!el) return false;
+                const tag = (el.tagName || "").toUpperCase();
+                return tag === "INPUT" || tag === "TEXTAREA" || el.isContentEditable;
+            };
+            document.addEventListener("contextmenu", (e) => { if (!isEditable(e.target)) e.preventDefault(); });
+            document.addEventListener("selectstart", (e) => { if (!isEditable(e.target)) e.preventDefault(); });
+            document.addEventListener("dragstart", (e) => { if (!isEditable(e.target)) e.preventDefault(); });
+            document.addEventListener("keydown", (e) => {
+                if (isEditable(e.target)) return;
+                const key = (e.key || "").toUpperCase();
+                const mod = e.ctrlKey || e.metaKey;
+                if (key === "F12" || (mod && e.shiftKey && ["I", "J", "C"].includes(key)) || (mod && ["C", "U", "S"].includes(key))) {
+                    e.preventDefault();
+                }
+            });
+        })();
+
+        (function initSmartSecurityLock() {
+            const VALID_PASSWORDS = ["0516"];
+            const EVENT_START_DATE = EVENT_START;
+            const EVENT_END_DATE = EVENT_END;
+            const UNLOCK_DAYS_BEFORE = 14;
+            function unlockStorageKey(today) {
+                // 행사 종료 후에는 별도 키 — 행사 중 해제 기록이 종료 후까지 남지 않게 함(무단복제 방지)
+                if (today > EVENT_END_DATE) return "tm_unlocked_after_" + EVENT_END_DATE;
+                return "tm_unlocked_" + EVENT_START_DATE;
+            }
+            function setLockVisible(on) {
+                const modal = document.getElementById("guidebook-lock-modal");
+                if (!modal) return;
+                modal.classList.toggle("hidden", !on);
+                modal.classList.toggle("flex", on);
+                document.documentElement.style.overflow = on ? "hidden" : "";
+                document.body.style.overflow = on ? "hidden" : "";
+            }
+            function shouldRequirePassword() {
+                const today = getGuidebookToday();
+                // D-15 이전 잠금 · D-14~행사 종료일 자동 개방 · 종료 다음날부터 재잠금
+                if (ymdDiffDays(EVENT_START_DATE, today) > UNLOCK_DAYS_BEFORE) return true;
+                if (today > EVENT_END_DATE) return true;
+                return false;
+            }
+            function checkLockCondition() {
+                const today = getGuidebookToday();
+                const unlocked = localStorage.getItem(unlockStorageKey(today)) === "true";
+                if (shouldRequirePassword() && !unlocked) {
+                    setLockVisible(true);
+                    const input = document.getElementById("lock-password-input");
+                    if (input) setTimeout(() => input.focus(), 80);
+                } else setLockVisible(false);
+            }
+            window.verifyGuidebookPassword = function () {
+                const inputEl = document.getElementById("lock-password-input");
+                const errorMsg = document.getElementById("lock-error-msg");
+                const inputVal = (inputEl?.value || "").trim();
+                if (VALID_PASSWORDS.includes(inputVal)) {
+                    localStorage.setItem(unlockStorageKey(getGuidebookToday()), "true");
+                    if (errorMsg) errorMsg.classList.add("hidden");
+                    setLockVisible(false);
+                } else {
+                    if (errorMsg) errorMsg.classList.remove("hidden");
+                    if (inputEl) {
+                        inputEl.classList.add("border-rose-500", "shake");
+                        setTimeout(() => inputEl.classList.remove("border-rose-500", "shake"), 500);
+                        inputEl.select();
+                    }
+                }
+            };
+            document.getElementById("lock-password-input")?.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") { e.preventDefault(); window.verifyGuidebookPassword(); }
+            });
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", checkLockCondition);
+            else checkLockCondition();
+        })();
+
+        const PRINT_FILENAME = '270516_필리핀_일정표';
+        const PAGE_TITLE = document.title;
+        window.addEventListener('beforeprint', () => { document.title = PRINT_FILENAME; });
+        window.addEventListener('afterprint', () => { document.title = PAGE_TITLE; });
+
+        const jicSchedule = {
+            title: "바기오 JIC — 캠프 커리큘럼 일과 (예시)",
+            rows: [
+                { time: "07:00–07:50", activity: "Breakfast", weekday: "기상 및 아침식사 (Cafeteria)", weekend: "09:00~12:00 브런치 (2회 식사 가능)", break: true },
+                { time: "08:00–08:45", activity: "1:1 Class 1", weekday: "1:1 Speaking (영역별)", weekend: "—", break: false },
+                { time: "08:50–09:35", activity: "1:1 Class 2", weekday: "1:1 Reading (영역별)", weekend: "교외 액티비티 / 시티투어", break: false },
+                { time: "09:40–10:25", activity: "1:1 Class 3", weekday: "1:1 Writing (영역별)", weekend: "교외 액티비티 / 시티투어", break: false },
+                { time: "10:30–11:15", activity: "1:1 Class 4", weekday: "1:1 Listening (영역별)", weekend: "교외 액티비티 / 시티투어", break: false },
+                { time: "11:30–12:15", activity: "Group 1", weekday: "Group Class (회화·토론)", weekend: "—", break: false },
+                { time: "12:20–13:05", activity: "Group 2", weekday: "Group Class", weekend: "—", break: false },
+                { time: "11:30–12:50", activity: "Lunch", weekday: "점심식사 (Cafeteria)", weekend: "브런치 시간 내 식사", break: true },
+                { time: "13:00–13:45", activity: "Option 1", weekday: "옵션 수업 (선택)", weekend: "오후 자유·휴식", break: false },
+                { time: "13:50–14:35", activity: "Option 2", weekday: "옵션 수업 (선택)", weekend: "오후 자유·휴식", break: false },
+                { time: "17:30–18:40", activity: "Dinner", weekday: "저녁식사 및 휴식", weekend: "저녁 도시락 제공", break: true },
+                { time: "19:00–20:00", activity: "Evening", weekday: "저녁 1타임 — 단어 학습 (Vocab)", weekend: "자유 시간", break: false },
+                { time: "21:00–22:00", activity: "Rest", weekday: "영어일기·개인 정비·취침", weekend: "개인 정비·취침", break: true }
+            ]
+        };
+
+        function renderSchedule() {
+            const tableBody = document.getElementById('schedule-body');
+            let html = '';
+            jicSchedule.rows.forEach(row => {
+                const rowClass = row.break ? 'bg-orange-50 font-medium' : 'border-b hover:bg-slate-50';
+                html += `<tr class="${rowClass}">
+                    <td class="p-4 border-r border-slate-100 font-mono text-xs md:text-sm text-slate-500">${row.time}</td>
+                    <td class="p-4 border-r border-slate-100 font-bold text-slate-700">${row.activity}</td>
+                    <td class="p-4 border-r border-slate-100">${row.weekday}</td>
+                    <td class="p-4 bg-slate-50/50 text-slate-600">${row.weekend}</td>
+                </tr>`;
+            });
+            tableBody.innerHTML = html;
+        }
+
+        function playVideo(element, videoId) {
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            iframe.title = "YouTube Video";
+            iframe.className = "w-full h-full";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            iframe.allowFullscreen = true;
+            element.innerHTML = '';
+            element.appendChild(iframe);
+            element.classList.remove('cursor-pointer', 'group');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            renderSchedule();
+
+            const dDayBadge = document.getElementById('d-day-badge');
+            const todayStr = getGuidebookToday();
+            const diff = ymdDiffDays(EVENT_START, todayStr);
+            if (todayStr > EVENT_END) {
+                dDayBadge.innerText = '🏁 여정 종료';
+            } else if (todayStr >= EVENT_START && todayStr <= EVENT_END) {
+                const dayNum = ymdDiffDays(todayStr, EVENT_START) + 1;
+                dDayBadge.innerText = `📍 ${dayNum}일차 진행중`;
+            } else if (diff === 0) {
+                dDayBadge.innerText = 'D-Day! 출발';
+                dDayBadge.classList.replace('bg-sky-600', 'bg-red-600');
+                dDayBadge.classList.add('animate-bounce');
+            } else if (diff > 0) {
+                dDayBadge.innerText = `D-${diff}`;
+            } else {
+                dDayBadge.innerText = '진행 중';
+            }
+
+            const memoArea = document.getElementById('travel-memo');
+            const saveStatus = document.getElementById('save-status');
+            const savedMemo = localStorage.getItem('tongri_jic_memo_270516');
+            if (savedMemo) memoArea.value = savedMemo;
+
+            memoArea.addEventListener('input', function () {
+                localStorage.setItem('tongri_jic_memo_270516', this.value);
+                saveStatus.innerText = '저장됨 ' + new Date().toLocaleTimeString();
+                saveStatus.classList.add('text-green-600');
+                setTimeout(() => saveStatus.classList.remove('text-green-600'), 1000);
+            });
+
+            const checklistContainer = document.getElementById('checklist-container');
+            const checklistItems = [
+                { id: 'passport', text: '여권 (유효기간 6개월 이상) · 사본' },
+                { id: 'eticket', text: 'E-티켓 (왕복 항공권)' },
+                { id: 'etravel', text: '필리핀 eTravel QR (출발 72시간 이내)' },
+                { id: 'insurance', text: '여행자 보험 영문 증서' },
+                { id: 'money', text: '개인 용돈 (달러/페소) · 해외겸용 카드' },
+                { id: 'edict', text: '⭐️ 전자사전 · 손목시계/알람시계 (주중 휴대폰 보관)' },
+                { id: 'mathbook', text: '학년 수준 수학 문제집 1권' },
+                { id: 'clothes', text: '반팔·반바지 · 얇은 긴팔·바람막이 (이름 표기)' },
+                { id: 'rashguard', text: '⭐️ 래쉬가드 · 수경 (교외 물놀이)' },
+                { id: 'shoes', text: '운동화 · 샌들 · 실내 슬리퍼' },
+                { id: 'sunscreen', text: '선크림 · 선글라스 · 모자 · 접이식 우산' },
+                { id: 'toiletries', text: '세면도구 · 수건 여분 (이름 표기)' },
+                { id: 'meds', text: '상비약 · 복용 영양제' },
+                { id: 'charger', text: '충전기 · 보조배터리 (기내 휴대·위탁 금지)' },
+                { id: 'adapter', text: '11자형 콘센트/연장선 (필리핀 220V)' },
+                { id: 'study', text: '필기구 · 연습장 · 영어 일기장 · 책가방' },
+                { id: 'contacts', text: '학교·보호자·JIC 카톡(JICbaguio) 비상연락' }
+            ];
+
+            checklistItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center p-3 bg-white rounded-lg border border-slate-200 hover:bg-slate-100 transition-colors shadow-sm';
+                div.innerHTML = `<input type="checkbox" id="${item.id}" class="h-5 w-5 text-sky-600 rounded border-gray-300 focus:ring-sky-500 cursor-pointer"><label for="${item.id}" class="ml-3 text-slate-700 font-medium cursor-pointer flex-grow select-none">${item.text}</label>`;
+                checklistContainer.appendChild(div);
+                const checkbox = div.querySelector('input');
+                checkbox.checked = localStorage.getItem('tongri_jic_check_270516_' + item.id) === 'true';
+                checkbox.addEventListener('change', e => localStorage.setItem('tongri_jic_check_270516_' + item.id, e.target.checked));
+            });
+
+            window.resetChecklist = function () {
+                if (confirm('체크리스트를 초기화 하시겠습니까?')) {
+                    checklistItems.forEach(item => {
+                        localStorage.removeItem('tongri_jic_check_270516_' + item.id);
+                        document.getElementById(item.id).checked = false;
+                    });
+                }
+            };
+        });
+    </script>
+    <script src="assets/js/map.js"></script>
+</body>
+</html>
