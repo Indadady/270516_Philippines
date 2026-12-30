@@ -16,3 +16,4 @@
 | day7-sanjuan.jpg | 라유니온 산후안 해변 | Wikimedia Commons |
 | day8-minesview.jpg | 바기오 마인즈뷰 | Wikimedia Commons |
 | guidebook-qr.png | 로컬 생성 QR (https://indadady.github.io/270516_Philippines/) | Tourmaker |
+| tongri-logo-transparent.png | 통리초등학교 교표·교명 (학교 상징, 배경 투명·밝은 글자 처리) | 통리초등학교 로고 · 가이드북 히어로용 |
