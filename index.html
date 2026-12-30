@@ -768,9 +768,9 @@
                     </ul>
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm">
                         <p class="font-bold text-slate-800 mb-1">숙소(학원) 주소 입력 참고</p>
-                        <p class="text-slate-700 leading-relaxed">통리초는 <strong>JIC Green Valley Premium Campus (Dontogan)</strong>를 이용합니다. eTravel·입학서류에 적힌 학원 주소를 그대로 사용하세요.</p>
-                        <p class="text-xs text-slate-500 mt-2">OT 자료 참고 주소(Camp 7 본원): #73 Del Nacia Apts., Upper West Camp 7, Kennon Road, Baguio City, Philippines 2600</p>
-                        <p class="text-xs text-slate-500 mt-1">학원 전화: 074-620-3949</p>
+                        <p class="text-slate-700 leading-relaxed">통리초는 <strong>JIC Green Valley Premium Campus (Dontogan)</strong>를 이용합니다.</p>
+                        <p class="text-slate-700 leading-relaxed mt-1">출발 전 확정 안내되는 Green Valley 캠퍼스 주소를 입력해 주세요.</p>
+                        <p class="text-xs text-slate-500 mt-2">학원 전화: 074-620-3949</p>
                     </div>
                 </div>
 
@@ -1225,7 +1225,7 @@
                 <div class="pt-4 border-t border-slate-300/50 text-center w-full">
                     <p class="text-[11px] font-black text-[#004098] mb-2 tracking-wider">[System Powered by TOURMAKER]</p>
                     <p class="text-xs text-slate-500 font-medium leading-relaxed">통리초등학교 학생들의 꿈을 응원합니다.</p>
-                    <p class="text-[11px] text-slate-700 font-medium mt-3 leading-relaxed">© 2026 이재명 · 투어메이커 스마트 가이드북 플랫폼<br><span class="font-bold text-[#004098]">한국저작권위원회 저작권 등록번호 C-2026-059022</span> (등록일 2026.11.12)</p>
+                    <p class="text-[11px] text-slate-700 font-medium mt-3 leading-relaxed">© 2026-2027 이재명 · 투어메이커 스마트 가이드북 플랫폼<br><span class="font-bold text-[#004098]">한국저작권위원회 저작권 등록번호 C-2026-059022</span> (등록일 2026.11.12)</p>
                 </div>
             </div>
         </div>
@@ -1530,17 +1530,21 @@
             title: "바기오 JIC — 캠프 커리큘럼 일과 (예시)",
             rows: [
                 { time: "07:00–07:50", activity: "Breakfast", weekday: "기상 및 아침식사 (Cafeteria)", weekend: "09:00~12:00 브런치 (2회 식사 가능)", break: true },
-                { time: "08:00–08:45", activity: "1:1 Class 1", weekday: "1:1 Speaking (영역별)", weekend: "—", break: false },
-                { time: "08:50–09:35", activity: "1:1 Class 2", weekday: "1:1 Reading (영역별)", weekend: "교외 액티비티 / 시티투어", break: false },
-                { time: "09:40–10:25", activity: "1:1 Class 3", weekday: "1:1 Writing (영역별)", weekend: "교외 액티비티 / 시티투어", break: false },
-                { time: "10:30–11:15", activity: "1:1 Class 4", weekday: "1:1 Listening (영역별)", weekend: "교외 액티비티 / 시티투어", break: false },
-                { time: "11:30–12:15", activity: "Group 1", weekday: "Group Class (회화·토론)", weekend: "—", break: false },
-                { time: "12:20–13:05", activity: "Group 2", weekday: "Group Class", weekend: "—", break: false },
-                { time: "11:30–12:50", activity: "Lunch", weekday: "점심식사 (Cafeteria)", weekend: "브런치 시간 내 식사", break: true },
-                { time: "13:00–13:45", activity: "Option 1", weekday: "옵션 수업 (선택)", weekend: "오후 자유·휴식", break: false },
-                { time: "13:50–14:35", activity: "Option 2", weekday: "옵션 수업 (선택)", weekend: "오후 자유·휴식", break: false },
+                { time: "07:50–08:35", activity: "1:1 Class 1", weekday: "1:1 Speaking (영역별)", weekend: "—", break: false },
+                { time: "08:40–09:25", activity: "1:1 Class 2", weekday: "1:1 Reading (영역별)", weekend: "교외 액티비티 / 시티투어", break: false },
+                { time: "09:30–10:15", activity: "1:1 Class 3", weekday: "1:1 Writing (영역별)", weekend: "교외 액티비티 / 시티투어", break: false },
+                { time: "10:20–11:05", activity: "Self Study", weekday: "자율학습", weekend: "교외 액티비티 / 시티투어", break: true },
+                { time: "11:10–11:55", activity: "1:1 Class 4", weekday: "1:1 Listening (영역별)", weekend: "교외 액티비티 / 시티투어", break: false },
+                { time: "11:55–12:50", activity: "Lunch", weekday: "점심식사 (Cafeteria)", weekend: "브런치 시간 내 식사", break: true },
+                { time: "12:50–13:35", activity: "Group 1", weekday: "Group Class (회화·토론)", weekend: "—", break: false },
+                { time: "13:40–14:25", activity: "Group 2", weekday: "Group Class", weekend: "—", break: false },
+                { time: "14:30–15:15", activity: "Self Study", weekday: "자율학습 · 휴식", weekend: "오후 자유·휴식", break: true },
+                { time: "15:20–16:05", activity: "Option 1", weekday: "옵션 수업 (선택)", weekend: "오후 자유·휴식", break: false },
+                { time: "16:10–16:55", activity: "Option 2", weekday: "옵션 수업 (선택)", weekend: "오후 자유·휴식", break: false },
+                { time: "17:00–17:30", activity: "Campus Time", weekday: "자율학습 · 휴식 · 캠퍼스 활동", weekend: "휴식", break: true },
                 { time: "17:30–18:40", activity: "Dinner", weekday: "저녁식사 및 휴식", weekend: "저녁 도시락 제공", break: true },
-                { time: "19:00–20:00", activity: "Evening", weekday: "저녁 1타임 — 단어 학습 (Vocab)", weekend: "자유 시간", break: false },
+                { time: "19:00–19:50", activity: "Evening", weekday: "저녁 1타임 — 단어 학습 (Vocab)", weekend: "자유 시간", break: false },
+                { time: "20:00–20:50", activity: "Self Study", weekday: "자율학습", weekend: "자유 시간", break: true },
                 { time: "21:00–22:00", activity: "Rest", weekday: "영어일기·개인 정비·취침", weekend: "개인 정비·취침", break: true }
             ]
         };
